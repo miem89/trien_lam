@@ -9,7 +9,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -30,14 +30,14 @@
                         antiqueGold: '#B88228'
                     },
                     fontFamily: {
-                        display: ['"Playfair Display"', '"Cormorant Garamond"', 'serif'],
+                        display: ['"Playfair Display"', 'serif'],
                         sans: ['"Be Vietnam Pro"', 'sans-serif'],
                         mono: ['"JetBrains Mono"', 'monospace']
                     },
                     boxShadow: {
-                        'stage-frame': '0 24px 52px -14px rgba(200, 30, 30, 0.30), 0 10px 24px -8px rgba(184, 130, 40, 0.24)',
-                        'placard-lift': '0 18px 38px -12px rgba(200, 30, 30, 0.24), 0 6px 16px -4px rgba(184, 130, 40, 0.18)',
-                        'dock-bar': '0 -8px 28px -10px rgba(200, 30, 30, 0.18)'
+                        'stage-frame': '0 14px 30px -10px rgba(120, 20, 20, 0.25)',
+                        'placard-lift': '0 10px 24px -10px rgba(120, 20, 20, 0.18)',
+                        'dock-bar': '0 -4px 16px -6px rgba(120, 20, 20, 0.12)'
                     }
                 }
             }
@@ -66,39 +66,31 @@
         }
 
         .heritage-spotlight-bg {
-            background:
-                radial-gradient(circle at 12% 16%, rgba(200, 30, 30, 0.2) 0%, transparent 46%),
-                radial-gradient(circle at 88% 84%, rgba(184, 130, 40, 0.26) 0%, transparent 50%),
-                linear-gradient(155deg, #FFF7E8 0%, #F9E6C8 52%, #F1D3A4 100%);
+            background: linear-gradient(155deg, #FFF7E8 0%, #F9E6C8 52%, #F1D3A4 100%);
         }
 
         .architectural-dots {
-            background-color: #F8E5C4;
+            background-color: #F6E1BE;
             background-image:
-                radial-gradient(circle at 50% 48%, rgba(255, 250, 240, 0.16) 0%, rgba(245, 224, 188, 0.08) 60%, rgba(120, 18, 18, 0.14) 100%),
-                url('bg-stage.jpg'),
-                radial-gradient(circle at 50% 48%, rgba(255, 251, 242, 0.55) 0%, rgba(244, 211, 162, 0.42) 58%, rgba(200, 30, 30, 0.14) 100%);
-            background-size: 100% 100%, cover, 100% 100%;
-            background-position: center center, center center, 0 0;
-            background-repeat: no-repeat, no-repeat, no-repeat;
+                linear-gradient(180deg, rgba(255, 250, 240, 0.25), rgba(184, 130, 40, 0.15)),
+                url('bg-stage.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
         }
 
         .placard-warm-surface {
-            background:
-                radial-gradient(circle at 85% 15%, rgba(200, 30, 30, 0.07) 0%, transparent 45%),
-                radial-gradient(circle at 15% 88%, rgba(184, 130, 40, 0.12) 0%, transparent 48%),
-                linear-gradient(180deg, #FDF8EE 0%, #F4E1C1 100%);
+            background: linear-gradient(180deg, #FDF8EE 0%, #F4E1C1 100%);
         }
 
         .placard-card-bg {
             background-color: #FFFBF2;
             background-image:
-                linear-gradient(180deg, rgba(255, 253, 249, 0.24) 0%, rgba(255, 253, 249, 0.56) 14%, rgba(255, 253, 249, 0.62) 84%, rgba(255, 253, 249, 0.28) 100%),
-                url('bg-placard.jpg'),
-                linear-gradient(180deg, #FFFDF9 0%, #F9E9CE 100%);
-            background-size: 100% 100%, 100% 100%, 100% 100%;
-            background-position: center center, center center, 0 0;
-            background-repeat: no-repeat, no-repeat, no-repeat;
+                linear-gradient(180deg, rgba(255, 253, 249, 0.35) 0%, rgba(255, 253, 249, 0.65) 18%, rgba(255, 253, 249, 0.68) 82%, rgba(255, 253, 249, 0.35) 100%),
+                url('bg-placard.jpg');
+            background-size: 100% 100%, cover;
+            background-position: center center;
+            background-repeat: no-repeat;
         }
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -106,26 +98,38 @@
         ::-webkit-scrollbar-thumb { background: #B88228; border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: #C81E1E; }
 
-        .tilt-perspective { perspective: 1500px; }
-        .tilt-card { transform-style: preserve-3d; will-change: transform; }
-        .tilt-card.is-resetting { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
-        .tilt-glare { background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 68%); pointer-events: none; }
-
         #stage-hero-image {
-            will-change: opacity;
-            backface-visibility: hidden;
-            transform: translateZ(0);
-            transition: opacity 150ms ease-out;
+            transition: opacity 110ms ease-out;
         }
 
-        @keyframes placardFade { 0% { opacity: 0.72; transform: translate3d(0, 3px, 0); } 100% { opacity: 1; transform: translate3d(0, 0, 0); } }
-        .animate-placard { animation: placardFade 0.16s ease-out forwards; }
+        .placard-fade-in {
+            animation: placardOpacity 140ms ease-out;
+        }
+        @keyframes placardOpacity {
+            from { opacity: 0.65; }
+            to { opacity: 1; }
+        }
 
-        @keyframes slowPanZoom { 0% { transform: scale(1); } 100% { transform: scale(1.06); } }
-        .cinema-pan-zoom { animation: slowPanZoom 7.5s ease-out forwards; will-change: transform; }
+        @keyframes slowPanZoom {
+            0% { transform: scale3d(1, 1, 1); }
+            100% { transform: scale3d(1.045, 1.045, 1); }
+        }
+        .cinema-pan-zoom {
+            animation: slowPanZoom 7s linear forwards;
+        }
 
-        @keyframes spinDisc { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        .disc-spinning { animation: spinDisc 9s linear infinite; }
+        @keyframes spinDisc {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .disc-spinning {
+            animation: spinDisc 10s linear infinite;
+        }
+
+        .grid-card-item {
+            content-visibility: auto;
+            contain-intrinsic-size: 320px;
+        }
     </style>
 
     <style id="smart-typography-styles">
@@ -134,7 +138,6 @@
         .grid-caption {
             word-break: normal;
             overflow-wrap: break-word;
-            word-spacing: normal;
             -webkit-hyphens: none;
             hyphens: none;
         }
@@ -144,70 +147,37 @@
             overflow-wrap: break-word;
             -webkit-hyphens: none;
             hyphens: none;
-            text-wrap: balance;
         }
 
-        .typo-keep {
+        .typo-keep,
+        .typo-phrase,
+        .typo-date {
+            display: inline;
             white-space: nowrap;
-            word-break: normal;
-            -webkit-hyphens: none;
-            hyphens: none;
-        }
-
-        .typo-phrase {
-            display: inline-block;
-            white-space: nowrap;
-            max-width: 100%;
             word-break: normal;
             -webkit-hyphens: none;
             hyphens: none;
         }
 
         .typo-date {
-            display: inline-block;
-            white-space: nowrap;
-            max-width: 100%;
-            word-break: normal;
-            -webkit-hyphens: none;
-            hyphens: none;
             font-variant-numeric: tabular-nums;
-        }
-
-        .typo-wide-keep {
-            display: inline;
-            white-space: normal;
         }
 
         .typo-long-token {
             display: inline;
-            white-space: normal;
             overflow-wrap: anywhere;
-            word-break: normal;
-            -webkit-hyphens: none;
-            hyphens: none;
         }
 
         .caption-copy {
             font-size: 15.5px;
             line-height: 1.66;
-            letter-spacing: -0.003em;
             font-weight: 500;
-            font-kerning: normal;
-            font-feature-settings: "kern" 1, "liga" 1;
-            text-align: justify;
-            text-justify: inter-word;
-            text-align-last: left;
+            text-align: left;
             max-width: 100%;
         }
 
         .caption-lead {
-            text-align: justify;
-            text-justify: inter-word;
-            text-align-last: left;
-            word-break: normal;
-            overflow-wrap: break-word;
-            -webkit-hyphens: none;
-            hyphens: none;
+            text-align: left;
         }
 
         .caption-photo-note {
@@ -215,23 +185,11 @@
             padding: 0.7rem 0.9rem;
             border-left: 3px solid #C81E1E;
             border-radius: 0 0.6rem 0.6rem 0;
-            background: rgba(251, 245, 234, 0.72);
+            background: rgba(251, 245, 234, 0.82);
             font-size: 0.92em;
             line-height: 1.58;
             color: #3A2C24;
-            text-align: justify;
-            text-justify: inter-word;
-            text-align-last: left;
-        }
-
-        .caption-copy .typo-keep,
-        .caption-copy .typo-phrase,
-        .caption-copy .typo-date,
-        .grid-caption .typo-keep,
-        .grid-caption .typo-phrase,
-        .grid-caption .typo-date {
-            display: inline;
-            white-space: nowrap;
+            text-align: left;
         }
 
         .caption-photo-prefix {
@@ -244,22 +202,9 @@
             font-size: 14px;
             line-height: 1.55;
             font-weight: 500;
-            text-align: justify;
-            text-justify: inter-word;
-            text-align-last: left;
+            text-align: left;
             white-space: pre-line;
             max-width: 100%;
-        }
-
-        @media (max-width: 379px) {
-            .caption-copy {
-                font-size: 15px;
-                line-height: 1.6;
-            }
-            .grid-caption {
-                font-size: 13.5px;
-                line-height: 1.5;
-            }
         }
 
         @media (min-width: 640px) {
@@ -275,29 +220,17 @@
                 line-height: 1.7;
             }
         }
-
-        @media (max-width: 639px) {
-            .typo-keep,
-            .typo-date,
-            .typo-phrase {
-                max-width: 100%;
-            }
-            .typo-keep-mobile-wrap {
-                white-space: normal;
-                overflow-wrap: break-word;
-            }
-        }
     </style>
 </head>
 <body class="min-h-screen lg:h-screen overflow-x-hidden lg:overflow-hidden flex flex-col heritage-spotlight-bg selection:bg-heritageRed selection:text-white">
 
-    <audio id="bg-music" src="nhac1.mp3" loop preload="auto"></audio>
+    <audio id="bg-music" src="nhac1.mp3" loop preload="none"></audio>
 
     <header class="bg-gradient-to-r from-[#FFF3DC] via-[#FFFDF9] to-[#F5DEB8] border-b-2 border-antiqueGold/70 shrink-0 z-30 shadow-xs">
         <div class="min-h-[76px] md:h-24 py-2.5 md:py-0 px-3 sm:px-6 flex flex-wrap md:flex-nowrap items-center justify-between gap-2.5 sm:gap-3">
             <div class="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1 md:flex-initial">
                 <div class="w-11 h-11 sm:w-16 sm:h-16 lg:w-[70px] lg:h-[70px] aspect-square rounded-full overflow-hidden border-[2.5px] border-antiqueGold shadow-sm shrink-0 bg-pureWhite">
-                    <img src="logowed.jpg" alt="Trung tâm Cung ứng Dịch vụ Văn hóa - Thể thao - Thư viện Phú Lâm" class="w-full h-full object-cover scale-[1.03]">
+                    <img src="images/thumbs/logo.webp" onerror="this.onerror=null;this.src='logowed.jpg'" alt="Trung tâm Cung ứng Dịch vụ Văn hóa - Thể thao - Thư viện Phú Lâm" class="w-full h-full object-cover">
                 </div>
                 <div class="flex items-center gap-2 min-w-0">
                     <h1 id="header-brand-title" class="typo-title font-display font-extrabold text-[15px] sm:text-[19px] lg:text-[22px] xl:text-[24px] leading-snug tracking-tight text-charcoalInk md:truncate">
@@ -362,18 +295,17 @@
                 </button>
             </div>
 
-            <div id="parallax-stage-zone" class="flex-1 flex items-center justify-center px-3 sm:px-8 py-2 tilt-perspective relative overflow-hidden">
+            <div class="flex-1 flex items-center justify-center px-3 sm:px-8 py-2 relative overflow-hidden">
                 <button onclick="stepArtwork(-1)" title="Tác phẩm trước (Phím mũi tên trái)" class="z-20 w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-pureWhite hover:bg-heritageRed text-charcoalInk hover:text-pureWhite border-2 border-antiqueGold/65 shadow-md flex items-center justify-center transition shrink-0 mr-2 sm:mr-5">
                     <i data-lucide="chevron-left" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                 </button>
 
-                <div id="glass-artwork-frame" onclick="openLightboxModal()" class="tilt-card relative max-h-full max-w-[calc(100%-6.5rem)] sm:max-w-[calc(100%-10.5rem)] bg-pureWhite p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl border-2 border-antiqueGold/70 shadow-stage-frame cursor-zoom-in group flex items-center justify-center">
+                <div id="glass-artwork-frame" onclick="openLightboxModal()" class="relative max-h-full max-w-[calc(100%-6.5rem)] sm:max-w-[calc(100%-10.5rem)] bg-pureWhite p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl border-2 border-antiqueGold/70 shadow-stage-frame cursor-zoom-in flex items-center justify-center">
                     <div class="relative rounded-xl sm:rounded-2xl overflow-hidden border border-hairline bg-galleryCream min-w-[220px] min-h-[150px] sm:min-w-[320px] sm:min-h-[220px] flex items-center justify-center">
-                        <img id="stage-hero-image" src="images/01.jpg" alt="" decoding="async" fetchpriority="high" class="max-h-[34vh] sm:max-h-[38vh] lg:max-h-[65vh] w-auto max-w-full object-contain block opacity-100">
+                        <img id="stage-hero-image" src="images/web/01.webp" alt="" decoding="async" fetchpriority="high" class="max-h-[34vh] sm:max-h-[38vh] lg:max-h-[65vh] w-auto max-w-full object-contain block opacity-100">
                         <div id="stage-missing-badge" class="hidden px-5 py-8 text-center text-xs sm:text-sm font-bold text-mutedInk">
                             Không tìm thấy ảnh tư liệu #<span id="stage-missing-num">01</span>
                         </div>
-                        <div id="glass-glare" class="tilt-glare absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     </div>
                 </div>
 
@@ -428,7 +360,7 @@
                         <button onclick="togglePlayerCollapse(true)" title="Thu gọn trình phát" class="absolute -top-2.5 -right-2 w-7 h-7 rounded-full bg-[#8B0D0D] hover:bg-heritageRed text-[#FDE047] border-2 border-[#FFF8E6] flex items-center justify-center shadow-sm font-extrabold text-base leading-none transition">−</button>
 
                         <div id="player-disc" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#B91C1C] to-[#7F1D1D] border-[3px] border-[#E89B1E] shadow-inner flex items-center justify-center shrink-0">
-                            <svg class="w-6 h-6 text-[#60A5FA] drop-shadow" viewBox="0 0 24 24" fill="currentColor">
+                            <svg class="w-6 h-6 text-[#60A5FA]" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
                             </svg>
                         </div>
@@ -442,7 +374,7 @@
                             <div id="pill-song-author" class="text-xs text-mutedInk font-medium truncate leading-tight mt-0.5">Sáng tác: Lê Anh Tú</div>
                         </div>
 
-                        <button onclick="toggleAmbientAudio()" id="pill-play-btn" title="Phát / Tạm dừng" class="w-12 h-12 sm:w-[52px] sm:h-[52px] rounded-full bg-gradient-to-br from-[#C81E1E] to-[#991B1B] hover:brightness-110 text-pureWhite shadow-md flex items-center justify-center shrink-0 transition active:scale-95">
+                        <button onclick="toggleAmbientAudio()" id="pill-play-btn" title="Phát / Tạm dừng" class="w-12 h-12 sm:w-[52px] sm:h-[52px] rounded-full bg-gradient-to-br from-[#C81E1E] to-[#991B1B] text-pureWhite shadow-md flex items-center justify-center shrink-0 transition active:scale-95">
                             <svg id="pill-play-icon-play" class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
                             <svg id="pill-play-icon-pause" class="w-6 h-6 fill-current hidden" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
                         </button>
@@ -497,7 +429,7 @@
 
                     <div class="relative sm:w-72">
                         <i data-lucide="search" class="w-4 h-4 text-subtleInk absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input type="text" id="grid-search-input" oninput="renderMuseumGrid()" placeholder="Tìm số (01-60) hoặc nội dung chú thích..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-pureWhite border border-antiqueGold/55 focus:border-heritageRed text-xs sm:text-sm text-charcoalInk outline-none">
+                        <input type="text" id="grid-search-input" oninput="debouncedGridSearch()" placeholder="Tìm số (01-60) hoặc nội dung chú thích..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-pureWhite border border-antiqueGold/55 focus:border-heritageRed text-xs sm:text-sm text-charcoalInk outline-none">
                     </div>
                 </div>
             </div>
@@ -508,13 +440,13 @@
 
     <section id="view-cinema" class="hidden flex-1 placard-warm-surface flex flex-col justify-between overflow-y-auto overflow-x-hidden lg:overflow-hidden relative">
         <div class="w-full h-1.5 bg-softSlate shrink-0">
-            <div id="cinema-progress-bar" class="h-full bg-heritageRed w-0 transition-all duration-100"></div>
+            <div id="cinema-progress-bar" class="h-full bg-heritageRed w-0 transition-all duration-200"></div>
         </div>
 
         <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 lg:overflow-hidden">
             <div class="lg:col-span-7 architectural-dots p-4 sm:p-10 flex items-center justify-center overflow-hidden border-b lg:border-b-0 lg:border-r-2 border-antiqueGold/60">
                 <div class="bg-pureWhite p-3 sm:p-4 rounded-3xl border-2 border-antiqueGold/70 shadow-stage-frame max-h-full max-w-full overflow-hidden">
-                    <img id="cinema-hero-img" src="images/01.jpg" alt="" class="max-h-[38vh] sm:max-h-[42vh] lg:max-h-[68vh] w-auto max-w-full object-contain rounded-2xl cinema-pan-zoom">
+                    <img id="cinema-hero-img" src="images/web/01.webp" alt="" decoding="async" class="max-h-[38vh] sm:max-h-[42vh] lg:max-h-[68vh] w-auto max-w-full object-contain rounded-2xl cinema-pan-zoom">
                 </div>
             </div>
 
@@ -548,7 +480,7 @@
         </footer>
     </section>
 
-    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden placard-warm-surface/95 flex flex-col">
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden placard-warm-surface flex flex-col">
         <div class="px-4 sm:px-6 py-3.5 border-b border-antiqueGold/60 flex items-center justify-between gap-3 bg-pureWhite">
             <div class="flex items-center gap-2.5 min-w-0">
                 <span id="lb-part-badge" class="px-3 py-1 rounded-md bg-heritageRed text-pureWhite font-mono text-xs font-extrabold shrink-0">PHẦN I</span>
@@ -562,11 +494,11 @@
             </div>
         </div>
         <div class="flex-1 architectural-dots overflow-auto flex items-center justify-center p-6">
-            <img id="lb-image" src="" alt="" class="max-h-[82vh] w-auto object-contain rounded-2xl shadow-stage-frame transition-transform duration-200 origin-center">
+            <img id="lb-image" src="" alt="" class="max-h-[82vh] w-auto object-contain rounded-2xl shadow-stage-frame transition-transform duration-150 origin-center">
         </div>
     </div>
 
-    <div id="toast-box" class="fixed bottom-4 left-4 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-heritageRedDark text-pureWhite px-4 py-3 rounded-2xl shadow-stage-frame flex items-center gap-2.5 max-w-sm">
+    <div id="toast-box" class="fixed bottom-4 left-4 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 bg-heritageRedDark text-pureWhite px-4 py-3 rounded-2xl shadow-stage-frame flex items-center gap-2.5 max-w-sm">
         <span class="w-2 h-2 rounded-full bg-amber-300 shrink-0"></span>
         <span id="toast-text" class="text-xs font-semibold">Thông báo</span>
     </div>
@@ -650,159 +582,39 @@
         ].sort((a, b) => b.join(" ").length - a.join(" ").length);
 
         const TYPO_SINGLE_DICT = [
-            "Đảng Cộng sản",
-            "Chính phủ Việt Nam",
-            "Chính phủ Lâm thời",
-            "Quốc hội Việt Nam",
-            "Quốc hội Khóa XVI",
-            "Ủy ban nhân dân",
-            "Hội đồng nhân dân",
-            "Trung ương Đảng",
-            "Bộ Chính trị",
-            "Tổng Bí thư",
-            "Chủ tịch Quốc hội",
-            "Thủ tướng Chính phủ",
-            "Thủ tướng Nhật Bản",
-            "Chủ tịch nước",
-            "Phó Bí thư Thành ủy",
-            "Bí thư Thành ủy",
-            "Tổng Bí thư Đảng",
-            "Quân Giải phóng",
-            "Bộ Tổng tham mưu",
-            "Tổng cục Chính trị",
-            "Quân chủng Hải quân",
-            "Bộ đội Biên phòng",
-            "Công an Thành phố",
-            "Bộ Công thương",
-            "Bộ Xây dựng",
-            "Quốc hội",
-            "Hồ Chí Minh",
-            "Võ Nguyên Giáp",
-            "Phạm Văn Đồng",
-            "Nguyễn Ái Quốc",
-            "Nguyễn Trọng Nghĩa",
-            "Nguyễn Phước Lộc",
-            "Trần Thanh Mẫn",
-            "Nguyễn Chí Dũng",
-            "Trần Lưu Quang",
-            "Dương Văn Minh",
-            "Trương Mỹ Hoa",
-            "Lê Minh Hưng",
-            "Hồ Quang Cua",
-            "Ilham Aliyev",
-            "Takaichi Sanae",
-            "Đờ-cát-xtơ-ri",
-            "Hoàng Diệu",
-            "Trần Thành",
-            "Ních-Xơn",
-            "Đỗ Hà Nam",
-            "Lê Anh Tú",
-            "Tô Lâm",
-            "TOÀN QUỐC KHÁNG CHIẾN",
-            "ĐOÀN KẾT KHÁNG CHIẾN",
-            "THỜI ĐẠI MỚI",
-            "VIỆT NAM",
-            "Tạm ước",
-            "Thủ đô Phnom Penh",
-            "Sài Gòn - Gia Định",
-            "Sài Gòn – Gia Định",
-            "sân bay Long Thành",
-            "Vũng Áng - Bùng",
-            "Thủ đô Hà Nội",
-            "Pháo đài Láng",
-            "Thành phố Đà Nẵng",
-            "thành phố Đồng Nai",
-            "thành phố Huế",
-            "Dinh Độc Lập",
-            "Bến Nhà Rồng",
-            "Điện Biên Phủ",
-            "Bắc Trung Bộ",
-            "làng Vạn Phúc",
-            "chợ Bến Thành",
-            "Cảng Cửa Lò",
-            "ga Đồng Hới",
-            "Rạch Miễu 2",
-            "Vành đai 3",
-            "Đông Nam Á",
-            "Việt Nam",
-            "Hà Nội",
-            "Sài Gòn",
-            "Đà Nẵng",
-            "Hải Phòng",
-            "Cam Ranh",
-            "Khánh Hòa",
-            "Đồng Nai",
-            "Long An",
-            "Tây Ninh",
-            "Bình Lợi",
-            "Mỹ Tho",
-            "Chợ Gạo",
-            "Long Bình Điền",
-            "Đông Khê",
-            "Đồng Khởi",
-            "Ấp Bắc",
-            "Bình Giã",
-            "Đồng Xoài",
-            "Vạn Phúc",
-            "Bến Thành",
-            "Nhơn Trạch",
-            "Hiệp Phước",
-            "Vũng Áng",
-            "Hà Tĩnh",
-            "Chu Lai",
-            "Nghệ An",
-            "Hưng Yên",
-            "Nghĩa Trung",
-            "Phnom Penh",
-            "Campuchia",
-            "Cửa Lò",
-            "Đồng Hới",
-            "Quảng Trị",
-            "Phong Nha",
-            "Long Thành",
-            "Mỹ Đình",
-            "Bắc Kinh",
-            "Trung Quốc",
-            "Đức Giang",
-            "Tân Kiên",
-            "Tân Nhựt",
-            "Quân khu 7",
-            "Lâm Đồng",
-            "Đồng Tháp",
-            "Vĩnh Long",
-            "Rạch Chiếc",
-            "Việt Bắc",
-            "sông Tiền",
-            "Pa-ri",
-            "Nhật Bản",
-            "Philippines",
-            "Azerbaijan",
-            "Hoa Kỳ",
-            "Pháp",
-            "Huế",
-            "Mỹ",
-            "Vietnam Airlines",
-            "Vietnam Post",
-            "công - nông",
-            "công – nông",
-            "Mỹ - Diệm",
-            "Đông – Tây",
-            "GlobalGAP",
-            "3D mapping",
-            "Boeing 787",
-            "Gạo ST25",
-            "Vinamilk",
-            "VinFast",
-            "Viettel",
-            "Coherent",
-            "Thaco",
-            "ST25",
-            "5G"
+            "Đảng Cộng sản", "Chính phủ Việt Nam", "Chính phủ Lâm thời", "Quốc hội Việt Nam",
+            "Quốc hội Khóa XVI", "Ủy ban nhân dân", "Hội đồng nhân dân", "Trung ương Đảng",
+            "Bộ Chính trị", "Tổng Bí thư", "Chủ tịch Quốc hội", "Thủ tướng Chính phủ",
+            "Thủ tướng Nhật Bản", "Chủ tịch nước", "Phó Bí thư Thành ủy", "Bí thư Thành ủy",
+            "Tổng Bí thư Đảng", "Quân Giải phóng", "Bộ Tổng tham mưu", "Tổng cục Chính trị",
+            "Quân chủng Hải quân", "Bộ đội Biên phòng", "Công an Thành phố", "Bộ Công thương",
+            "Bộ Xây dựng", "Quốc hội", "Hồ Chí Minh", "Võ Nguyên Giáp", "Phạm Văn Đồng",
+            "Nguyễn Ái Quốc", "Nguyễn Trọng Nghĩa", "Nguyễn Phước Lộc", "Trần Thanh Mẫn",
+            "Nguyễn Chí Dũng", "Trần Lưu Quang", "Dương Văn Minh", "Trương Mỹ Hoa",
+            "Lê Minh Hưng", "Hồ Quang Cua", "Ilham Aliyev", "Takaichi Sanae", "Đờ-cát-xtơ-ri",
+            "Hoàng Diệu", "Trần Thành", "Ních-Xơn", "Đỗ Hà Nam", "Lê Anh Tú", "Tô Lâm",
+            "TOÀN QUỐC KHÁNG CHIẾN", "ĐOÀN KẾT KHÁNG CHIẾN", "THỜI ĐẠI MỚI", "VIỆT NAM",
+            "Tạm ước", "Thủ đô Phnom Penh", "Sài Gòn - Gia Định", "Sài Gòn – Gia Định",
+            "sân bay Long Thành", "Vũng Áng - Bùng", "Thủ đô Hà Nội", "Pháo đài Láng",
+            "Thành phố Đà Nẵng", "thành phố Đồng Nai", "thành phố Huế", "Dinh Độc Lập",
+            "Bến Nhà Rồng", "Điện Biên Phủ", "Bắc Trung Bộ", "làng Vạn Phúc", "chợ Bến Thành",
+            "Cảng Cửa Lò", "ga Đồng Hới", "Rạch Miễu 2", "Vành đai 3", "Đông Nam Á",
+            "Việt Nam", "Hà Nội", "Sài Gòn", "Đà Nẵng", "Hải Phòng", "Cam Ranh", "Khánh Hòa",
+            "Đồng Nai", "Long An", "Tây Ninh", "Bình Lợi", "Mỹ Tho", "Chợ Gạo",
+            "Long Bình Điền", "Đông Khê", "Đồng Khởi", "Ấp Bắc", "Bình Giã", "Đồng Xoài",
+            "Vạn Phúc", "Bến Thành", "Nhơn Trạch", "Hiệp Phước", "Vũng Áng", "Hà Tĩnh",
+            "Chu Lai", "Nghệ An", "Hưng Yên", "Nghĩa Trung", "Phnom Penh", "Campuchia",
+            "Cửa Lò", "Đồng Hới", "Quảng Trị", "Phong Nha", "Long Thành", "Mỹ Đình",
+            "Bắc Kinh", "Trung Quốc", "Đức Giang", "Tân Kiên", "Tân Nhựt", "Quân khu 7",
+            "Lâm Đồng", "Đồng Tháp", "Vĩnh Long", "Rạch Chiếc", "Việt Bắc", "sông Tiền",
+            "Pa-ri", "Nhật Bản", "Philippines", "Azerbaijan", "Hoa Kỳ", "Pháp", "Huế", "Mỹ",
+            "Vietnam Airlines", "Vietnam Post", "công - nông", "công – nông", "Mỹ - Diệm",
+            "Đông – Tây", "GlobalGAP", "3D mapping", "Boeing 787", "Gạo ST25", "Vinamilk",
+            "VinFast", "Viettel", "Coherent", "Thaco", "ST25", "5G"
         ].sort((a, b) => b.length - a.length);
 
         const TYPO_COMPOSITE_PATTERNS = TYPO_COMPOSITE_DICT.map(chunks => ({
             chunks,
-            fullText: chunks.join(" "),
             regex: new RegExp(
                 "(?<![\\p{L}\\p{N}\\uE000\\uE001])([(«“\"']?)(" +
                 chunks.join(" ").replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+") +
@@ -1082,9 +894,22 @@
             { caption: "Đại hội Thể thao toàn quốc lần thứ X - năm 2026 diễn ra từ ngày 14 tháng 11 đến ngày 12 tháng 12 năm 2026, quy tụ hơn 12.000 cán bộ, huấn luyện viên, vận động viên thuộc 36 đoàn thể thao, tranh tài ở 48 môn với 973 nội dung thi đấu.\nẢnh: Lễ khai mạc Đại hội Thể thao toàn quốc lần thứ X - năm 2026 với chủ đề “Khát vọng Vinh quang”, tại Công viên Bờ sông Sài Gòn, ngày 21 tháng 11 năm 2026." }
         ];
 
+        const ORIGINAL_FILE_MAP = {
+            "09": "images/09.JPG",
+            "26": "images/26..jpg",
+            "31": "images/31.jfif",
+            "34": "images/34.png",
+            "44": "images/44.png",
+            "52": "images/52.JPG",
+            "56": "images/56.JPG",
+            "58": "images/58.JPG"
+        };
+        const MISSING_ART_NUMS = new Set(["25"]);
+
         const artworks = CONCISE_EXHIBITS.map((item, idx) => {
             const num = String(idx + 1).padStart(2, '0');
             const clean = normalizeCaption(item.caption);
+            const hasLocal = !MISSING_ART_NUMS.has(num);
             return {
                 id: idx + 1,
                 number: num,
@@ -1092,7 +917,9 @@
                 searchPlain: plainTextForSearch(clean),
                 placardHTML: formatSmartPlacardHTML(clean),
                 gridHTML: formatSmartHTML(clean),
-                imageUrl: `images/${num}.jpg`
+                imageUrl: hasLocal ? `images/web/${num}.webp` : `images/${num}.jpg`,
+                thumbUrl: hasLocal ? `images/thumbs/${num}.webp` : `images/${num}.jpg`,
+                originalUrl: ORIGINAL_FILE_MAP[num] || `images/${num}.jpg`
             };
         });
 
@@ -1100,63 +927,96 @@
         let currentView = 'stage';
         let gridFilter = 'all';
 
-        // Tự động dò đuôi mở rộng nếu file trong images/ là .JPG, .png, .jpeg hoặc .webp thay vì .jpg
-        const IMAGE_EXTS = ["jpg", "JPG", "png", "PNG", "jpeg", "JPEG", "webp"];
+        const IMAGE_EXTS = ["jpg", "JPG", "png", "PNG", "jpeg", "JPEG", "jfif", "webp"];
         const resolvedUrlCache = new Map();
-        const warmImageLRU = new Map();
+        const inFlightMap = new Map();
+        const decodedImgCache = new Map();
+        const MAX_DECODED_CACHE = 24;
+
+        function rememberDecodedImage(url, img) {
+            if (!url || !img) return;
+            if (decodedImgCache.has(url)) decodedImgCache.delete(url);
+            decodedImgCache.set(url, img);
+            if (decodedImgCache.size > MAX_DECODED_CACHE) {
+                const oldestKey = decodedImgCache.keys().next().value;
+                decodedImgCache.delete(oldestKey);
+            }
+        }
+
+        function preloadAndDecodeUrl(url) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.decoding = "async";
+                let settled = false;
+                const finish = (ok) => {
+                    if (settled) return;
+                    settled = true;
+                    if (ok) rememberDecodedImage(url, img);
+                    resolve(ok);
+                };
+                img.onload = () => {
+                    if (typeof img.decode === "function") {
+                        img.decode().then(() => finish(true)).catch(() => finish(true));
+                    } else {
+                        finish(true);
+                    }
+                };
+                img.onerror = () => finish(false);
+                img.src = url;
+            });
+        }
 
         function loadArtworkImage(art) {
             if (resolvedUrlCache.has(art.id)) {
                 const cached = resolvedUrlCache.get(art.id);
                 if (!cached) return Promise.resolve(null);
                 art.imageUrl = cached;
-                if (warmImageLRU.has(cached)) {
-                    const entry = warmImageLRU.get(cached);
-                    warmImageLRU.delete(cached);
-                    warmImageLRU.set(cached, entry);
-                    return entry.ready;
+                if (decodedImgCache.has(cached)) {
+                    rememberDecodedImage(cached, decodedImgCache.get(cached));
+                    return Promise.resolve(cached);
                 }
             }
+            if (inFlightMap.has(art.id)) return inFlightMap.get(art.id);
 
-            const tryLoad = (extIdx) => new Promise((resolve) => {
-                if (extIdx >= IMAGE_EXTS.length) {
-                    resolvedUrlCache.set(art.id, null);
-                    resolve(null);
-                    return;
-                }
-                const candidateUrl = `images/${art.number}.${IMAGE_EXTS[extIdx]}`;
-                const img = new Image();
-                img.decoding = "async";
-                img.onload = () => {
-                    resolvedUrlCache.set(art.id, candidateUrl);
-                    art.imageUrl = candidateUrl;
-                    const done = () => {
-                        warmImageLRU.set(candidateUrl, { img, ready: Promise.resolve(img) });
-                        if (warmImageLRU.size > 16) {
-                            const oldestKey = warmImageLRU.keys().next().value;
-                            warmImageLRU.delete(oldestKey);
-                        }
-                        resolve(img);
-                    };
-                    if (img.decode) img.decode().then(done).catch(done);
-                    else done();
-                };
-                img.onerror = () => {
-                    tryLoad(extIdx + 1).then(resolve);
-                };
-                img.src = candidateUrl;
+            const candidates = [];
+            if (!MISSING_ART_NUMS.has(art.number)) {
+                candidates.push(`images/web/${art.number}.webp`);
+            }
+            if (art.originalUrl && !candidates.includes(art.originalUrl)) {
+                candidates.push(art.originalUrl);
+            }
+            IMAGE_EXTS.forEach(ext => {
+                const c = `images/${art.number}.${ext}`;
+                if (!candidates.includes(c)) candidates.push(c);
             });
 
-            return tryLoad(0);
+            const p = (async () => {
+                for (let i = 0; i < candidates.length; i++) {
+                    const candidateUrl = candidates[i];
+                    const ok = await preloadAndDecodeUrl(candidateUrl);
+                    if (ok) {
+                        resolvedUrlCache.set(art.id, candidateUrl);
+                        art.imageUrl = candidateUrl;
+                        inFlightMap.delete(art.id);
+                        return candidateUrl;
+                    }
+                }
+                resolvedUrlCache.set(art.id, null);
+                inFlightMap.delete(art.id);
+                return null;
+            })();
+
+            inFlightMap.set(art.id, p);
+            return p;
         }
 
         function handleThumbFallback(imgEl, artIdx) {
             const art = artworks[artIdx];
-            const step = Number(imgEl.dataset.extStep || 0) + 1;
-            if (step < IMAGE_EXTS.length) {
-                imgEl.dataset.extStep = String(step);
-                const nextUrl = `images/${art.number}.${IMAGE_EXTS[step]}`;
-                imgEl.src = nextUrl;
+            const step = Number(imgEl.dataset.extStep || 0);
+            const fallbackList = [art.originalUrl, ...IMAGE_EXTS.map(ext => `images/${art.number}.${ext}`)];
+            if (step < fallbackList.length) {
+                imgEl.dataset.extStep = String(step + 1);
+                imgEl.src = fallbackList[step];
             } else {
                 imgEl.style.visibility = "hidden";
             }
@@ -1166,31 +1026,45 @@
             const art = artworks[artIdx];
             const loadedSrc = imgEl.getAttribute("src");
             if (loadedSrc) {
-                art.imageUrl = loadedSrc;
-                resolvedUrlCache.set(art.id, loadedSrc);
+                art.thumbUrl = loadedSrc;
+                if (!loadedSrc.includes("/thumbs/")) {
+                    art.imageUrl = loadedSrc;
+                    resolvedUrlCache.set(art.id, loadedSrc);
+                }
             }
         }
 
-        function preloadNeighbors(centerIdx) {
-            [0, 1, -1, 2, -2, 3].forEach(offset => {
-                const realIdx = (centerIdx + offset + artworks.length) % artworks.length;
-                loadArtworkImage(artworks[realIdx]);
-            });
+        let idlePrefetchId = null;
+        function schedulePreloadNeighbors(centerIdx) {
+            clearTimeout(idlePrefetchId);
+            idlePrefetchId = setTimeout(() => {
+                const offsets = [1, -1, 2, 3, -2];
+                offsets.forEach((offset, stepIdx) => {
+                    const realIdx = (centerIdx + offset + artworks.length) % artworks.length;
+                    if (stepIdx < 2) {
+                        loadArtworkImage(artworks[realIdx]);
+                    } else {
+                        setTimeout(() => loadArtworkImage(artworks[realIdx]), (stepIdx - 1) * 70);
+                    }
+                });
+            }, 40);
         }
 
         function getPartMetadata(idx) {
             if (idx < partsConfig.splitIndex) {
-                return { partNum: 1, label: "PHẦN I", title: partsConfig.part1Title, subtitle: partsConfig.part1Subtitle };
+                return { partNum: 1, label: "PHẦN I", title: partsConfig.part1Title };
             }
-            return { partNum: 2, label: "PHẦN II", title: partsConfig.part2Title, subtitle: partsConfig.part2Subtitle };
+            return { partNum: 2, label: "PHẦN II", title: partsConfig.part2Title };
         }
 
-        function syncPartsNavigationUI() {
-            const pMeta = getPartMetadata(activeIndex);
+        let lastPartNum = 0;
+        function syncPartsNavigationUI(partNum) {
+            if (lastPartNum === partNum) return;
+            lastPartNum = partNum;
             const btn1 = document.getElementById("nav-part-1");
             const btn2 = document.getElementById("nav-part-2");
 
-            if (pMeta.partNum === 1) {
+            if (partNum === 1) {
                 btn1.className = "flex-1 md:flex-initial flex items-center justify-center gap-1.5 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-extrabold bg-heritageRed text-pureWhite shadow-xs transition typo-keep";
                 btn2.className = "flex-1 md:flex-initial flex items-center justify-center gap-1.5 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold text-mutedInk hover:text-charcoalInk transition typo-keep";
             } else {
@@ -1209,124 +1083,127 @@
         let stripThumbsCache = [];
         let lastHighlightedIdx = -1;
         let selectReqToken = 0;
+        let imageSwapTimer = null;
 
-        function selectArtwork(index, scrollStrip = true) {
+        function selectArtwork(index, scrollStrip = true, deferImage = false) {
             activeIndex = (index + artworks.length) % artworks.length;
             const art = artworks[activeIndex];
             const pMeta = getPartMetadata(activeIndex);
             const reqToken = ++selectReqToken;
 
-            syncPartsNavigationUI();
-
-            const heroImg = document.getElementById("stage-hero-image");
-            const missingBadge = document.getElementById("stage-missing-badge");
-            const missingNum = document.getElementById("stage-missing-num");
-
-            loadArtworkImage(art).then((decodedImg) => {
-                if (reqToken !== selectReqToken) return;
-                if (decodedImg) {
-                    missingBadge.classList.add("hidden");
-                    heroImg.classList.remove("hidden");
-                    heroImg.src = art.imageUrl;
-                    heroImg.style.opacity = "1";
-                } else {
-                    heroImg.classList.add("hidden");
-                    missingNum.textContent = art.number;
-                    missingBadge.classList.remove("hidden");
-                }
-            });
-
-            preloadNeighbors(activeIndex);
+            syncPartsNavigationUI(pMeta.partNum);
 
             const stageTag = document.getElementById("stage-part-tag");
-            stageTag.textContent = pMeta.label;
-            stageTag.className = pMeta.partNum === 1
-                ? "px-3.5 py-1 rounded-full bg-heritageRed text-pureWhite text-xs sm:text-sm font-extrabold tracking-wider uppercase shrink-0 typo-keep"
-                : "px-3.5 py-1 rounded-full bg-antiqueGold text-pureWhite text-xs sm:text-sm font-extrabold tracking-wider uppercase shrink-0 typo-keep";
-            document.getElementById("stage-part-desc").innerHTML = formatSmartTitleHTML(pMeta.title);
+            if (stageTag.textContent !== pMeta.label) {
+                stageTag.textContent = pMeta.label;
+                stageTag.className = pMeta.partNum === 1
+                    ? "px-3.5 py-1 rounded-full bg-heritageRed text-pureWhite text-xs sm:text-sm font-extrabold tracking-wider uppercase shrink-0 typo-keep"
+                    : "px-3.5 py-1 rounded-full bg-antiqueGold text-pureWhite text-xs sm:text-sm font-extrabold tracking-wider uppercase shrink-0 typo-keep";
+                document.getElementById("stage-part-desc").innerHTML = formatSmartTitleHTML(pMeta.title);
+            }
+
             document.getElementById("filmstrip-slider").value = activeIndex;
 
-            const placard = document.getElementById("museum-placard-card");
-            placard.classList.remove("animate-placard");
-            void placard.offsetWidth;
-            placard.classList.add("animate-placard");
-
             const partBadge = document.getElementById("placard-part-badge");
-            partBadge.textContent = pMeta.label;
-            partBadge.className = pMeta.partNum === 1
-                ? "px-3.5 py-1.5 rounded-md bg-heritageRed text-pureWhite font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-2xs typo-keep"
-                : "px-3.5 py-1.5 rounded-md bg-antiqueGold text-pureWhite font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-2xs typo-keep";
+            if (partBadge.textContent !== pMeta.label) {
+                partBadge.textContent = pMeta.label;
+                partBadge.className = pMeta.partNum === 1
+                    ? "px-3.5 py-1.5 rounded-md bg-heritageRed text-pureWhite font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-2xs typo-keep"
+                    : "px-3.5 py-1.5 rounded-md bg-antiqueGold text-pureWhite font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-2xs typo-keep";
+            }
 
             document.getElementById("placard-number").textContent = art.number;
             document.getElementById("placard-caption").innerHTML = art.placardHTML;
 
             if (lastHighlightedIdx >= 0 && stripThumbsCache[lastHighlightedIdx]) {
                 const prevEl = stripThumbsCache[lastHighlightedIdx];
-                prevEl.classList.remove("ring-2", "ring-heritageRed", "scale-105", "opacity-100");
+                prevEl.classList.remove("ring-2", "ring-heritageRed", "opacity-100");
                 prevEl.classList.add("opacity-60");
             }
             const curEl = stripThumbsCache[activeIndex];
             if (curEl) {
-                curEl.classList.add("ring-2", "ring-heritageRed", "scale-105", "opacity-100");
+                curEl.classList.add("ring-2", "ring-heritageRed", "opacity-100");
                 curEl.classList.remove("opacity-60");
                 if (scrollStrip) {
-                    const track = document.getElementById("filmstrip-track");
-                    const targetLeft = curEl.offsetLeft - (track.clientWidth / 2) + (curEl.offsetWidth / 2);
-                    track.scrollTo({ left: Math.max(0, targetLeft), behavior: "auto" });
+                    requestAnimationFrame(() => {
+                        const track = document.getElementById("filmstrip-track");
+                        const targetLeft = curEl.offsetLeft - (track.clientWidth >> 1) + (curEl.offsetWidth >> 1);
+                        track.scrollLeft = Math.max(0, targetLeft);
+                    });
                 }
             }
             lastHighlightedIdx = activeIndex;
+
+            const heroImg = document.getElementById("stage-hero-image");
+            const missingBadge = document.getElementById("stage-missing-badge");
+            const missingNum = document.getElementById("stage-missing-num");
+
+            const showUrlOnHero = (validUrl) => {
+                if (validUrl) {
+                    missingBadge.classList.add("hidden");
+                    heroImg.classList.remove("hidden");
+                    if (heroImg.getAttribute("src") !== validUrl) {
+                        heroImg.src = validUrl;
+                    }
+                    heroImg.style.opacity = "1";
+                } else {
+                    heroImg.classList.add("hidden");
+                    missingNum.textContent = art.number;
+                    missingBadge.classList.remove("hidden");
+                }
+                schedulePreloadNeighbors(activeIndex);
+            };
+
+            const cachedUrl = resolvedUrlCache.get(art.id);
+            if (cachedUrl !== undefined && (cachedUrl === null || decodedImgCache.has(cachedUrl))) {
+                clearTimeout(imageSwapTimer);
+                showUrlOnHero(cachedUrl);
+                return;
+            }
+
+            const applyHeroImage = () => {
+                if (!MISSING_ART_NUMS.has(art.number)) {
+                    heroImg.style.opacity = "0.6";
+                }
+                loadArtworkImage(art).then((validUrl) => {
+                    if (reqToken !== selectReqToken) return;
+                    showUrlOnHero(validUrl);
+                });
+            };
+
+            clearTimeout(imageSwapTimer);
+            if (deferImage) {
+                imageSwapTimer = setTimeout(applyHeroImage, 60);
+            } else {
+                applyHeroImage();
+            }
         }
 
-        function stepArtwork(delta) { selectArtwork(activeIndex + delta, true); }
+        function stepArtwork(delta) { selectArtwork(activeIndex + delta, true, false); }
 
         function renderFilmstrip() {
             const track = document.getElementById("filmstrip-track");
-            let html = "";
+            const parts = [];
             artworks.forEach((art, idx) => {
-                if (idx === 0) html += `<span class="shrink-0 px-2 py-0.5 rounded bg-heritageRed/15 text-heritageRed font-mono text-[11px] font-extrabold">I</span>`;
+                if (idx === 0) parts.push(`<span class="shrink-0 px-2 py-0.5 rounded bg-heritageRed/15 text-heritageRed font-mono text-[11px] font-extrabold">I</span>`);
                 if (idx === partsConfig.splitIndex) {
-                    html += `<div class="shrink-0 flex items-center gap-1.5 px-1.5"><span class="w-[3px] h-8 bg-antiqueGold rounded-full shadow-2xs"></span><span class="px-2 py-0.5 rounded bg-antiqueGold/20 text-antiqueGold font-mono text-[11px] font-extrabold">II</span></div>`;
+                    parts.push(`<div class="shrink-0 flex items-center gap-1.5 px-1.5"><span class="w-[3px] h-8 bg-antiqueGold rounded-full"></span><span class="px-2 py-0.5 rounded bg-antiqueGold/20 text-antiqueGold font-mono text-[11px] font-extrabold">II</span></div>`);
                 }
-                html += `<button onclick="selectArtwork(${idx}, true)" class="strip-thumb group relative shrink-0 w-14 h-10 rounded-lg overflow-hidden border border-hairline bg-galleryCream opacity-60 hover:opacity-100"><img src="${art.imageUrl}" alt="" onload="handleThumbLoaded(this, ${idx})" onerror="handleThumbFallback(this, ${idx})" loading="lazy" decoding="async" fetchpriority="low" class="w-full h-full object-cover"><span class="absolute bottom-0.5 right-0.5 px-1 rounded bg-pureWhite/95 font-mono text-[9px] font-bold text-charcoalInk group-hover:text-heritageRed">${art.number}</span></button>`;
+                parts.push(`<button onclick="selectArtwork(${idx}, true, false)" class="strip-thumb group relative shrink-0 w-14 h-10 rounded-lg overflow-hidden border border-hairline bg-galleryCream opacity-60 hover:opacity-100"><img src="${art.thumbUrl}" alt="" onload="handleThumbLoaded(this, ${idx})" onerror="handleThumbFallback(this, ${idx})" loading="lazy" decoding="async" class="w-full h-full object-cover"><span class="absolute bottom-0.5 right-0.5 px-1 rounded bg-pureWhite/95 font-mono text-[9px] font-bold text-charcoalInk">${art.number}</span></button>`);
             });
-            track.innerHTML = html;
+            track.innerHTML = parts.join("");
             stripThumbsCache = Array.from(track.querySelectorAll(".strip-thumb"));
         }
 
-        document.getElementById("filmstrip-slider").addEventListener("input", function() { selectArtwork(Number(this.value), true); });
+        document.getElementById("filmstrip-slider").addEventListener("input", function() {
+            selectArtwork(Number(this.value), true, true);
+        });
         document.getElementById("filmstrip-track").addEventListener("wheel", function(e) {
-            if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); this.scrollLeft += e.deltaY * 1.5; }
+            if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                e.preventDefault();
+                this.scrollLeft += e.deltaY * 1.5;
+            }
         }, { passive: false });
-
-        (function initParallaxTilt() {
-            const zone = document.getElementById("parallax-stage-zone");
-            const frame = document.getElementById("glass-artwork-frame");
-            const glare = document.getElementById("glass-glare");
-            let rafPending = false;
-            let lastEvt = null;
-            zone.addEventListener("mouseenter", () => { frame.classList.remove("is-resetting"); });
-            zone.addEventListener("mousemove", (e) => {
-                lastEvt = e;
-                if (rafPending) return;
-                rafPending = true;
-                requestAnimationFrame(() => {
-                    rafPending = false;
-                    if (!lastEvt) return;
-                    const rect = frame.getBoundingClientRect();
-                    const x = lastEvt.clientX - rect.left, y = lastEvt.clientY - rect.top;
-                    const cx = rect.width / 2, cy = rect.height / 2;
-                    frame.style.transform = `perspective(1500px) rotateX(${(((y - cy) / cy) * -4.2).toFixed(2)}deg) rotateY(${(((x - cx) / cx) * 4.2).toFixed(2)}deg)`;
-                    glare.style.setProperty("--glare-x", `${(x / rect.width) * 100}%`);
-                    glare.style.setProperty("--glare-y", `${(y / rect.height) * 100}%`);
-                });
-            });
-            zone.addEventListener("mouseleave", () => {
-                lastEvt = null;
-                frame.classList.add("is-resetting");
-                frame.style.transform = "perspective(1500px) rotateX(0deg) rotateY(0deg)";
-            });
-        })();
 
         function dockMusicPlayerForView(mode) {
             const pill = document.getElementById("floating-music-pill");
@@ -1373,6 +1250,12 @@
             renderMuseumGrid();
         }
 
+        let gridSearchTimer = null;
+        function debouncedGridSearch() {
+            clearTimeout(gridSearchTimer);
+            gridSearchTimer = setTimeout(renderMuseumGrid, 140);
+        }
+
         function renderMuseumGrid() {
             const container = document.getElementById("museum-cards-container");
             const query = (document.getElementById("grid-search-input").value || "").trim().toLowerCase();
@@ -1391,23 +1274,33 @@
                 const realIdx = art.id - 1;
                 const pMeta = getPartMetadata(realIdx);
                 const pill = pMeta.partNum === 1 ? "bg-heritageRed text-pureWhite" : "bg-antiqueGold text-pureWhite";
-                return `<article onclick="switchView('stage');selectArtwork(${realIdx},true);" class="group placard-warm-surface rounded-md border border-antiqueGold/50 overflow-hidden shadow-2xs hover:shadow-placard-lift hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between"><div><div class="relative aspect-[16/10] bg-softSlate overflow-hidden border-b border-hairline"><img src="${art.imageUrl}" alt="" onload="handleThumbLoaded(this, ${realIdx})" onerror="handleThumbFallback(this, ${realIdx})" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"><div class="absolute top-2.5 left-2.5 flex items-center gap-1.5"><span class="px-2.5 py-0.5 rounded-md ${pill} font-mono text-xs font-extrabold typo-keep">${pMeta.label}</span><span class="px-2 py-0.5 rounded-md bg-pureWhite border border-hairline font-mono text-xs font-bold text-charcoalInk typo-keep">#${art.number}</span></div></div><div class="p-4 space-y-1.5"><div class="text-xs font-extrabold uppercase tracking-wider text-heritageRed typo-keep">Nội dung chú thích</div><p class="grid-caption text-charcoalInk line-clamp-4 min-h-[5.2rem]">${art.gridHTML}</p></div></div><div class="px-4 pb-3.5 pt-1 flex items-center justify-between text-xs font-extrabold text-mutedInk group-hover:text-heritageRed transition"><span>Xem trên Sân Khấu</span><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div></article>`;
+                return `<article onclick="switchView('stage');selectArtwork(${realIdx},true,false);" class="grid-card-item group placard-warm-surface rounded-md border border-antiqueGold/50 overflow-hidden shadow-2xs hover:shadow-placard-lift transition-shadow duration-200 cursor-pointer flex flex-col justify-between"><div><div class="relative aspect-[16/10] bg-softSlate overflow-hidden border-b border-hairline"><img src="${art.thumbUrl}" alt="" onload="handleThumbLoaded(this, ${realIdx})" onerror="handleThumbFallback(this, ${realIdx})" loading="lazy" decoding="async" class="w-full h-full object-cover"><div class="absolute top-2.5 left-2.5 flex items-center gap-1.5"><span class="px-2.5 py-0.5 rounded-md ${pill} font-mono text-xs font-extrabold typo-keep">${pMeta.label}</span><span class="px-2 py-0.5 rounded-md bg-pureWhite border border-hairline font-mono text-xs font-bold text-charcoalInk typo-keep">#${art.number}</span></div></div><div class="p-4 space-y-1.5"><div class="text-xs font-extrabold uppercase tracking-wider text-heritageRed typo-keep">Nội dung chú thích</div><p class="grid-caption text-charcoalInk line-clamp-4 min-h-[5.2rem]">${art.gridHTML}</p></div></div><div class="px-4 pb-3.5 pt-1 flex items-center justify-between text-xs font-extrabold text-mutedInk group-hover:text-heritageRed transition"><span>Xem trên Sân Khấu</span><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div></article>`;
             }).join("");
         }
 
-        let cinemaSlideTimer = null, cinemaBarTimer = null, isCinemaRunning = false;
+        let cinemaSlideTimer = null, cinemaBarTimer = null, isCinemaRunning = false, cinemaReqToken = 0;
         function renderCinemaFrame(idx) {
             activeIndex = (idx + artworks.length) % artworks.length;
             const art = artworks[activeIndex];
             const pMeta = getPartMetadata(activeIndex);
-            syncPartsNavigationUI();
-            loadArtworkImage(art).then(() => {
+            const cToken = ++cinemaReqToken;
+            syncPartsNavigationUI(pMeta.partNum);
+            const applyCinemaUrl = (validUrl) => {
                 const img = document.getElementById("cinema-hero-img");
                 img.classList.remove("cinema-pan-zoom");
-                img.src = art.imageUrl;
+                if (validUrl && img.getAttribute("src") !== validUrl) img.src = validUrl;
                 requestAnimationFrame(() => img.classList.add("cinema-pan-zoom"));
-            });
-            preloadNeighbors(activeIndex);
+                schedulePreloadNeighbors(activeIndex);
+            };
+            const cachedUrl = resolvedUrlCache.get(art.id);
+            if (cachedUrl !== undefined && (cachedUrl === null || decodedImgCache.has(cachedUrl))) {
+                applyCinemaUrl(cachedUrl);
+            } else {
+                loadArtworkImage(art).then((validUrl) => {
+                    if (cToken !== cinemaReqToken) return;
+                    applyCinemaUrl(validUrl);
+                });
+            }
             const partPill = document.getElementById("cinema-part-pill");
             partPill.textContent = pMeta.label;
             partPill.className = pMeta.partNum === 1 ? "px-3.5 py-1 rounded-md bg-heritageRed text-pureWhite font-mono text-xs sm:text-sm font-extrabold typo-keep" : "px-3.5 py-1 rounded-md bg-antiqueGold text-pureWhite font-mono text-xs sm:text-sm font-extrabold typo-keep";
@@ -1418,7 +1311,7 @@
         function restartCinemaTimers() {
             clearInterval(cinemaSlideTimer); clearInterval(cinemaBarTimer);
             let elapsed = 0; const bar = document.getElementById("cinema-progress-bar"); bar.style.width = "0%";
-            cinemaBarTimer = setInterval(() => { elapsed += 100; bar.style.width = Math.min(100, (elapsed / 7000) * 100) + "%"; }, 100);
+            cinemaBarTimer = setInterval(() => { elapsed += 250; bar.style.width = Math.min(100, (elapsed / 7000) * 100) + "%"; }, 250);
             cinemaSlideTimer = setInterval(() => { renderCinemaFrame(activeIndex + 1); elapsed = 0; bar.style.width = "0%"; }, 7000);
         }
         function stopCinemaMode() { isCinemaRunning = false; clearInterval(cinemaSlideTimer); clearInterval(cinemaBarTimer); const txt = document.getElementById("cinema-play-text"); if (txt) txt.textContent = "Tạm dừng"; }
@@ -1426,15 +1319,30 @@
         function stepCinema(delta) { renderCinemaFrame(activeIndex + delta); if (isCinemaRunning) restartCinemaTimers(); }
 
         let lbScale = 1;
+        let lbOpenToken = 0;
         function openLightboxModal() {
-            const art = artworks[activeIndex], pMeta = getPartMetadata(activeIndex); lbScale = 1;
+            const art = artworks[activeIndex], pMeta = getPartMetadata(activeIndex);
+            const token = ++lbOpenToken;
+            lbScale = 1;
             document.getElementById("lb-part-badge").textContent = pMeta.label;
             document.getElementById("lb-num-badge").textContent = `#${art.number} / 60`;
             const img = document.getElementById("lb-image");
-            loadArtworkImage(art).then(() => { img.src = art.imageUrl; });
+            img.src = art.imageUrl;
             img.style.transform = "scale(1)";
             document.getElementById("lb-zoom-label").textContent = "100%";
             document.getElementById("lightbox-modal").classList.remove("hidden");
+
+            loadArtworkImage(art).then((validUrl) => {
+                if (token !== lbOpenToken || document.getElementById("lightbox-modal").classList.contains("hidden")) return;
+                if (validUrl && img.getAttribute("src") !== validUrl) img.src = validUrl;
+                if (!MISSING_ART_NUMS.has(art.number) && art.originalUrl && art.originalUrl !== validUrl) {
+                    preloadAndDecodeUrl(art.originalUrl).then((ok) => {
+                        if (ok && token === lbOpenToken && !document.getElementById("lightbox-modal").classList.contains("hidden")) {
+                            img.src = art.originalUrl;
+                        }
+                    });
+                }
+            });
         }
         function closeLightboxModal() { document.getElementById("lightbox-modal").classList.add("hidden"); }
         function zoomLightbox(delta) {
@@ -1600,16 +1508,16 @@
             document.getElementById('toast-text').textContent = message;
             box.classList.remove('opacity-0', 'translate-y-3');
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => { box.classList.add('opacity-0', 'translate-y-3'); }, 3800);
+            toastTimer = setTimeout(() => { box.classList.add('opacity-0', 'translate-y-3'); }, 3500);
         }
 
-        window.onload = async function() {
+        window.addEventListener("DOMContentLoaded", () => {
             renderFilmstrip();
-            selectArtwork(0, false);
+            selectArtwork(0, false, false);
             updatePillUI();
-            lucide.createIcons();
-            await startAutoPlayOnLoad(false);
-        };
+            if (window.lucide) lucide.createIcons();
+            startAutoPlayOnLoad(false);
+        });
     </script>
 </body>
 </html>
