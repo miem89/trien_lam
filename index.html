@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thư viện Phú Lâm</title>
+    <title>Trung tâm Cung ứng Dịch vụ Thư viện Phú Lâm</title>
     <link rel="icon" type="image/webp" href="logowed.webp">
     <link rel="apple-touch-icon" href="logowed.webp">
     <link rel="preload" as="image" href="images/01.webp">
@@ -206,16 +206,18 @@
             font-size: 14px;
             line-height: 1.55;
             font-weight: 500;
-            text-align: justify;
-            text-justify: inter-word;
+            text-align: left;
             white-space: pre-line;
             max-width: 100%;
         }
 
-        @media (max-width: 479px) {
-            .typo-phrase {
-                white-space: normal;
-            }
+        .caption-copy .typo-keep,
+        .caption-copy .typo-phrase,
+        .caption-copy .typo-date,
+        .grid-caption .typo-keep,
+        .grid-caption .typo-phrase,
+        .grid-caption .typo-date {
+            white-space: normal;
         }
 
         @media (min-width: 640px) {
@@ -241,7 +243,7 @@
         <div class="min-h-[76px] md:h-24 py-2.5 md:py-0 px-3 sm:px-6 flex flex-wrap md:flex-nowrap items-center justify-between gap-2.5 sm:gap-3">
             <div class="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1 md:flex-initial">
                 <div class="w-11 h-11 sm:w-16 sm:h-16 lg:w-[70px] lg:h-[70px] aspect-square rounded-full overflow-hidden border-[2.5px] border-antiqueGold shadow-sm shrink-0 bg-pureWhite">
-                    <img src="logowed.webp" onerror="this.onerror=null;this.src='logowed.jpg'" alt="Thư viện Phú Lâm" class="w-full h-full object-cover">
+                    <img src="logowed.webp" onerror="this.onerror=null;this.src='logowed.jpg'" alt="Trung tâm Cung ứng Dịch vụ Văn hóa - Thể thao - Thư viện Phú Lâm" class="w-full h-full object-cover">
                 </div>
                 <div class="flex items-center gap-2 min-w-0">
                     <h1 id="header-brand-title" class="typo-title font-display font-extrabold text-[15px] sm:text-[19px] lg:text-[22px] xl:text-[24px] leading-snug tracking-tight text-charcoalInk md:truncate">
@@ -297,7 +299,7 @@
             <div class="px-4 sm:px-7 pt-3 pb-1 flex items-center justify-between gap-2 z-10">
                 <div class="flex items-center gap-3 min-w-0 bg-pureWhite border-2 border-antiqueGold/65 px-3.5 py-2 rounded-full shadow-xs">
                     <span id="stage-part-tag" class="px-3.5 py-1 rounded-full bg-heritageRed text-pureWhite text-xs sm:text-sm font-extrabold tracking-wider uppercase shrink-0 typo-keep">PHẦN I</span>
-                    <span id="stage-part-desc" class="typo-title text-xs sm:text-[15px] font-extrabold text-charcoalInk truncate hidden sm:inline">TOÀN DÂN TỘC ĐOÀN KẾT KHÁNG CHIẾN</span>
+                    <span id="stage-part-desc" class="typo-title text-xs sm:text-[15px] leading-[1.6] py-0.5 font-extrabold text-charcoalInk truncate hidden sm:inline">TOÀN DÂN TỘC ĐOÀN KẾT KHÁNG CHIẾN</span>
                 </div>
 
                 <button onclick="openLightboxModal()" title="Phóng to soi chi tiết độ phân giải cao" class="flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-pureWhite hover:bg-heritageRed hover:text-pureWhite border-2 border-antiqueGold/65 text-xs sm:text-sm font-bold text-charcoalInk shadow-xs transition shrink-0 typo-keep">
@@ -381,8 +383,8 @@
                                 <button onclick="selectSong(0)" id="pill-song-btn-0" class="px-3 py-0.5 rounded-full bg-heritageRed text-pureWhite text-xs font-extrabold shadow-2xs transition">Bài 1</button>
                                 <button onclick="selectSong(1)" id="pill-song-btn-1" class="px-3 py-0.5 rounded-full bg-pureWhite text-heritageRed border border-[#E89B1E]/60 text-xs font-extrabold transition">Bài 2</button>
                             </div>
-                            <div id="pill-song-title" class="font-display font-extrabold text-sm sm:text-base text-[#7F1D1D] truncate leading-snug">Học Bác Từ Những Điều Giản Dị</div>
-                            <div id="pill-song-author" class="text-xs text-mutedInk font-medium truncate leading-tight mt-0.5">Sáng tác: Lê Anh Tú</div>
+                            <div id="pill-song-title" class="font-display font-extrabold text-sm sm:text-base text-[#7F1D1D] truncate leading-normal py-0.5">Học Bác Từ Những Điều Giản Dị</div>
+                            <div id="pill-song-author" class="text-xs text-mutedInk font-medium truncate leading-normal mt-0.5">Sáng tác: Lê Anh Tú</div>
                         </div>
 
                         <button onclick="toggleAmbientAudio()" id="pill-play-btn" title="Phát / Tạm dừng" class="w-12 h-12 sm:w-[52px] sm:h-[52px] rounded-full bg-gradient-to-br from-[#C81E1E] to-[#991B1B] text-pureWhite shadow-md flex items-center justify-center shrink-0 transition active:scale-95">
