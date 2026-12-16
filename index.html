@@ -87,11 +87,11 @@
         .placard-card-bg {
             background-color: #FFFBF2;
             background-image:
-                linear-gradient(180deg, rgba(255, 253, 249, 0.35) 0%, rgba(255, 253, 249, 0.65) 18%, rgba(255, 253, 249, 0.68) 82%, rgba(255, 253, 249, 0.35) 100%),
+                linear-gradient(180deg, rgba(255, 253, 249, 0.04) 0%, rgba(255, 253, 249, 0.26) 14%, rgba(255, 253, 249, 0.28) 86%, rgba(255, 253, 249, 0.04) 100%),
                 url('bg-placard.webp');
-            background-size: 100% 100%, cover;
-            background-position: center center;
-            background-repeat: no-repeat;
+            background-size: 100% 100%, 100% 100%;
+            background-position: center center, center center;
+            background-repeat: no-repeat, no-repeat;
         }
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -173,24 +173,27 @@
             font-size: 15.5px;
             line-height: 1.66;
             font-weight: 500;
-            text-align: left;
+            text-align: justify;
+            text-justify: inter-word;
             max-width: 100%;
         }
 
         .caption-lead {
-            text-align: left;
+            text-align: justify;
+            text-justify: inter-word;
         }
 
         .caption-photo-note {
             margin-top: 0.9rem;
-            padding: 0.7rem 0.9rem;
+            padding: 0.7rem 0.95rem;
             border-left: 3px solid #C81E1E;
             border-radius: 0 0.6rem 0.6rem 0;
-            background: rgba(251, 245, 234, 0.82);
+            background: rgba(251, 245, 234, 0.85);
             font-size: 0.92em;
             line-height: 1.58;
             color: #3A2C24;
-            text-align: left;
+            text-align: justify;
+            text-justify: inter-word;
         }
 
         .caption-photo-prefix {
@@ -203,9 +206,16 @@
             font-size: 14px;
             line-height: 1.55;
             font-weight: 500;
-            text-align: left;
+            text-align: justify;
+            text-justify: inter-word;
             white-space: pre-line;
             max-width: 100%;
+        }
+
+        @media (max-width: 479px) {
+            .typo-phrase {
+                white-space: normal;
+            }
         }
 
         @media (min-width: 640px) {
@@ -332,7 +342,7 @@
 
         <aside id="right-placard-aside" class="w-full lg:w-[38%] h-auto lg:h-full placard-warm-surface flex flex-col justify-between lg:overflow-hidden relative">
             <div class="flex-1 min-h-0 lg:overflow-y-auto px-3.5 sm:px-6 pt-3.5 pb-2 sm:pt-4 sm:pb-2.5 flex flex-col">
-                <div id="museum-placard-card" class="w-full lg:flex-1 lg:min-h-0 lg:overflow-y-auto flex flex-col justify-between space-y-4 placard-card-bg border border-antiqueGold/45 rounded-2xl px-6 sm:px-8 pt-8 sm:pt-10 pb-10 sm:pb-12 shadow-placard-lift">
+                <div id="museum-placard-card" class="w-full min-h-[300px] sm:min-h-[340px] lg:flex-1 lg:min-h-0 lg:overflow-y-auto flex flex-col justify-between space-y-4 placard-card-bg border border-antiqueGold/45 rounded-2xl px-7 sm:px-9 pt-12 sm:pt-14 pb-12 sm:pb-14 shadow-placard-lift">
                     <div class="space-y-4">
                         <div class="flex items-center justify-between gap-2 pb-3 border-b border-antiqueGold/30">
                             <span id="placard-part-badge" class="px-3.5 py-1.5 rounded-md bg-heritageRed text-pureWhite font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-2xs typo-keep">PHẦN I</span>
@@ -452,7 +462,7 @@
             </div>
 
             <div class="lg:col-span-5 p-4 sm:p-7 lg:overflow-y-auto flex flex-col justify-center placard-warm-surface">
-                <div class="w-full space-y-4 placard-card-bg border border-antiqueGold/45 rounded-2xl px-6 sm:px-8 pt-8 sm:pt-10 pb-10 sm:pb-12 shadow-placard-lift">
+                <div class="w-full min-h-[300px] sm:min-h-[340px] space-y-4 placard-card-bg border border-antiqueGold/45 rounded-2xl px-7 sm:px-9 pt-12 sm:pt-14 pb-12 sm:pb-14 shadow-placard-lift">
                     <div class="flex items-center justify-between pb-3.5 border-b border-antiqueGold/30">
                         <span id="cinema-part-pill" class="px-3.5 py-1 rounded-md bg-heritageRed text-pureWhite font-mono text-xs sm:text-sm font-extrabold typo-keep">PHẦN I</span>
                         <span id="cinema-num-pill" class="font-mono text-xl sm:text-2xl font-extrabold text-charcoalInk typo-keep">01 / 60</span>
