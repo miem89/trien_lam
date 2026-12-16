@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trung tâm Cung ứng Dịch vụ Thư viện Phú Lâm</title>
+    <link rel="icon" type="image/jpeg" href="logowed.jpg">
+    <link rel="apple-touch-icon" href="logowed.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pureWhite: '#FFFDF9',
+                        galleryCream: '#FBF5EA',
+                        softSlate: '#F1E5D1',
+                        hairline: '#E2CEB0',
+                        charcoalInk: '#1A1412',
+                        mutedInk: '#4A3B32',
+                        subtleInk: '#7A6252',
+                        heritageRed: '#C81E1E',
+                        heritageRedDark: '#9E1414',
+                        antiqueGold: '#B88228'
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', '"Cormorant Garamond"', 'serif'],
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    },
+                    boxShadow: {
+                        'stage-frame': '0 24px 52px -14px rgba(200, 30, 30, 0.30), 0 10px 24px -8px rgba(184, 130, 40, 0.24)',
+                        'placard-lift': '0 18px 38px -12px rgba(200, 30, 30, 0.24), 0 6px 16px -4px rgba(184, 130, 40, 0.18)',
+                        'dock-bar': '0 -8px 28px -10px rgba(200, 30, 30, 0.18)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style id="base-theme-styles">
+        :root {
+            --bg-cream: #FBF5EA;
+            --ink-charcoal: #1A1412;
+            --heritage-red: #C81E1E;
+            --antique-gold: #B88228;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--ink-charcoal);
+            font-family: 'Be Vietnam Pro', sans-serif;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        .heritage-spotlight-bg {
+            background:
+                radial-gradient(circle at 12% 16%, rgba(200, 30, 30, 0.2) 0%, transparent 46%),
+                radial-gradient(circle at 88% 84%, rgba(184, 130, 40, 0.26) 0%, transparent 50%),
+                linear-gradient(155deg, #FFF7E8 0%, #F9E6C8 52%, #F1D3A4 100%);
+        }
+
+        .architectural-dots {
+            background-color: #F8E5C4;
+            background-image:
+                radial-gradient(circle at 50% 48%, rgba(255, 250, 240, 0.16) 0%, rgba(245, 224, 188, 0.08) 60%, rgba(120, 18, 18, 0.14) 100%),
+                url('bg-stage.jpg'),
+                radial-gradient(circle at 50% 48%, rgba(255, 251, 242, 0.55) 0%, rgba(244, 211, 162, 0.42) 58%, rgba(200, 30, 30, 0.14) 100%);
+            background-size: 100% 100%, cover, 100% 100%;
+            background-position: center center, center center, 0 0;
+            background-repeat: no-repeat, no-repeat, no-repeat;
+        }
+
+        .placard-warm-surface {
+            background:
+                radial-gradient(circle at 85% 15%, rgba(200, 30, 30, 0.07) 0%, transparent 45%),
+                radial-gradient(circle at 15% 88%, rgba(184, 130, 40, 0.12) 0%, transparent 48%),
+                linear-gradient(180deg, #FDF8EE 0%, #F4E1C1 100%);
+        }
+
+        .placard-card-bg {
+            background-color: #FFFBF2;
+            background-image:
+                linear-gradient(180deg, rgba(255, 253, 249, 0.24) 0%, rgba(255, 253, 249, 0.56) 14%, rgba(255, 253, 249, 0.62) 84%, rgba(255, 253, 249, 0.28) 100%),
+                url('bg-placard.jpg'),
+                linear-gradient(180deg, #FFFDF9 0%, #F9E9CE 100%);
+            background-size: 100% 100%, 100% 100%, 100% 100%;
+            background-position: center center, center center, 0 0;
+            background-repeat: no-repeat, no-repeat, no-repeat;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #F1E5D1; }
+        ::-webkit-scrollbar-thumb { background: #B88228; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C81E1E; }
+
+        .tilt-perspective { perspective: 1500px; }
+        /* Bỏ transition transform khi rê chuột để không xung đột với rAF */
+        .tilt-card { transform-style: preserve-3d; will-change: transform; }
+        .tilt-card.is-resetting { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+        .tilt-glare { background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 68%); pointer-events: none; }
+
+        /* Double-buffer crossfade GPU mượt tuyệt đối */
+        .stage-img-layer {
+            will-change: opacity;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+            transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes placardFade { 0% { opacity: 0.72; transform: translate3d(0, 3px, 0); } 100% { opacity: 1; transform: translate3d(0, 0, 0); } }
+        .animate-placard { animation: placardFade 0.16s ease-out forwards; }
+
+        @keyframes slowPanZoom { 0% { transform: scale(1); } 100% { transform: scale(1.06); } }
+        .cinema-pan-zoom { animation: slowPanZoom 7.5s ease-out forwards; will-change: transform; }
+
+        @keyframes spinDisc { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .disc-spinning { animation: spinDisc 9s linear infinite; }
+    </style>
+
+    <style id="smart-typography-styles">
+        .typo-prose,
+        .caption-copy,
+        .grid-caption {
+            word-break: normal;
+            overflow-wrap: break-word;
+            word-spacing: normal;
+            -webkit-hyphens: none;
+            hyphens: none;
+        }
+
+        .typo-title {
+            word-break: normal;
+            overflow-wrap: break-word;
+            -webkit-hyphens: none;
+            hyphens: none;
+            text-wrap: balance;
+        }
+
+        .typo-keep {
+            white-space: nowrap;
+            word-break: normal;
+            -webkit-hyphens: none;
+            hyphens: none;
+        }
+
+        .typo-phrase {
+            display: inline-block;
+            white-space: nowrap;
+            max-width: 100%;
+            word-break: normal;
+            -webkit-hyphens: none;
+            hyphens: none;
+        }
+
+        .typo-date {
+            display: inline-block;
+            white-space: nowrap;
+            max-width: 100%;
+            word-break: normal;
+            -webkit-hyphens: none;
+            hyphens: none;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .typo-wide-keep {
+            display: inline;
+            white-space: normal;
+        }
+
+        .typo-long-token {
+            display: inline;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: normal;
+            -webkit-hyphens: none;
+            hyphens: none;
+        }
+
+        .caption-copy {
+            font-size: 15.5px;
+            line-height: 1.66;
+            letter-spacing: -0.003em;
+            font-weight: 500;
+            font-kerning: normal;
+            font-feature-settings: "kern" 1, "liga" 1;
+            text-align: justify;
+            text-justify: inter-word;
+            text-align-last: left;
+            max-width: 100%;
+        }
+
+        .caption-lead {
+            text-align: justify;
+            text-justify: inter-word;
+            text-align-last: left;
+            word-break: normal;
+            overflow-wrap: break-word;
+            -webkit-hyphens: none;
+            hyphens: none;
+        }
+
+        .caption-photo-note {
+            margin-top: 0.9rem;
+            padding: 0.7rem 0.9rem;
+            border-left: 3px solid #C81E1E;
+            border-radius: 0 0.6rem 0.6rem 0;
+            background: rgba(251, 245, 234, 0.72);
+            font-size: 0.92em;
+            line-height: 1.58;
+            color: #3A2C24;
+            text-align: justify;
+            text-justify: inter-word;
+            text-align-last: left;
+        }
+
+        .caption-copy .typo-keep,
+        .caption-copy .typo-phrase,
+        .caption-copy .typo-date,
+        .grid-caption .typo-keep,
+        .grid-caption .typo-phrase,
+        .grid-caption .typo-date {
+            display: inline;
+            white-space: nowrap;
+        }
+
+        .caption-photo-prefix {
+            font-weight: 800;
+            color: #9E1414;
+            margin-right: 0.25rem;
+        }
+
+        .grid-caption {
+            font-size: 14px;
+            line-height: 1.55;
+            font-weight: 500;
+            text-align: justify;
+            text-justify: inter-word;
+            text-align-last: left;
+            white-space: pre-line;
+            max-width: 100%;
+        }
+
+        @media (max-width: 379px) {
+            .caption-copy {
+                font-size: 15px;
+                line-height: 1.6;
+            }
+            .grid-caption {
+                font-size: 13.5px;
+                line-height: 1.5;
+            }
+        }
+
+        @media (min-width: 640px) {
+            .caption-copy {
+                font-size: 17px;
+                line-height: 1.68;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .caption-copy {
+                font-size: 18px;
+                line-height: 1.7;
+            }
+        }
+
+        @media (max-width: 639px) {
+            .typo-keep,
+            .typo-date,
+            .typo-phrase {
+                max-width: 100%;
+            }
+            .typo-keep-mobile-wrap {
+                white-space: normal;
+                overflow-wrap: break-word;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen lg:h-screen overflow-x-hidden lg:overflow-hidden flex flex-col heritage-spotlight-bg selection:bg-heritageRed selection:text-white">
+
+    <audio id="bg-music" src="nhac1.mp3" loop preload="auto"></audio>
+
+    <header class="bg-gradient-to-r from-[#FFF3DC] via-[#FFFDF9] to-[#F5DEB8] border-b-2 border-antiqueGold/70 shrink-0 z-30 shadow-xs">
+        <div class="min-h-[76px] md:h-24 py-2.5 md:py-0 px-3 sm:px-6 flex flex-wrap md:flex-nowrap items-center justify-between gap-2.5 sm:gap-3">
+            <div class="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1 md:flex-initial">
+                <div class="w-11 h-11 sm:w-16 sm:h-16 lg:w-[70px] lg:h-[70px] aspect-square rounded-full overflow-hidden border-[2.5px] border-antiqueGold shadow-sm shrink-0 bg-pureWhite">
+                    <img src="logowed.jpg" alt="Trung tâm Cung ứng Dịch vụ Văn hóa - Thể thao - Thư viện Phú Lâm" class="w-full h-full object-cover scale-[1.03]">
+                </div>
+                <div class="flex items-center gap-2 min-w-0">
+                    <h1 id="header-brand-title" class="typo-title font-display font-extrabold text-[15px] sm:text-[19px] lg:text-[22px] xl:text-[24px] leading-snug tracking-tight text-charcoalInk md:truncate">
+                        <span class="typo-phrase">Thư viện Phú Lâm</span>
+                    </h1>
+                </div>
+            </div>
+
+            <div class="order-3 md:order-2 w-full md:w-auto flex items-center justify-center bg-softSlate p-1 rounded-full border border-antiqueGold/50 shrink-0">
+                <button onclick="jumpToPart(1)" id="nav-part-1" class="flex-1 md:flex-initial flex items-center justify-center gap-1.5 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-extrabold bg-heritageRed text-pureWhite shadow-xs transition typo-keep">
+                    <span>Phần I</span>
+                    <span id="nav-part1-range" class="font-mono text-xs opacity-95">(01–20)</span>
+                </button>
+                <button onclick="jumpToPart(2)" id="nav-part-2" class="flex-1 md:flex-initial flex items-center justify-center gap-1.5 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold text-mutedInk hover:text-charcoalInk transition typo-keep">
+                    <span>Phần II</span>
+                    <span id="nav-part2-range" class="font-mono text-xs opacity-85">(21–60)</span>
+                </button>
+            </div>
+
+            <div class="order-2 md:order-3 flex items-center gap-2 shrink-0">
+                <nav class="hidden md:flex items-center bg-softSlate p-1 rounded-full border border-antiqueGold/50">
+                    <button onclick="switchView('stage')" id="view-btn-stage" class="flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-pureWhite text-charcoalInk shadow-xs transition">
+                        <i data-lucide="monitor" class="w-4 h-4 text-heritageRed"></i>
+                        <span>Sân Khấu</span>
+                    </button>
+                    <button onclick="switchView('grid')" id="view-btn-grid" class="flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-mutedInk hover:text-charcoalInk transition">
+                        <i data-lucide="layout-grid" class="w-4 h-4 text-antiqueGold"></i>
+                        <span>Toàn Cảnh 60</span>
+                    </button>
+                    <button onclick="switchView('cinema')" id="view-btn-cinema" class="flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-mutedInk hover:text-charcoalInk transition">
+                        <i data-lucide="play" class="w-4 h-4 text-heritageRed"></i>
+                        <span>Trình Chiếu</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <div class="flex md:hidden flex-wrap items-center justify-center gap-1.5 bg-softSlate border-t border-hairline px-2 py-2">
+            <button onclick="switchView('stage')" id="m-view-btn-stage" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold bg-pureWhite text-charcoalInk shadow-2xs typo-keep">
+                <i data-lucide="monitor" class="w-3.5 h-3.5 text-heritageRed"></i> Sân Khấu
+            </button>
+            <button onclick="switchView('grid')" id="m-view-btn-grid" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-mutedInk typo-keep">
+                <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-antiqueGold"></i> Toàn Cảnh 60
+            </button>
+            <button onclick="switchView('cinema')" id="m-view-btn-cinema" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-mutedInk typo-keep">
+                <i data-lucide="play" class="w-3.5 h-3.5 text-heritageRed"></i> Trình Chiếu
+            </button>
+        </div>
+    </header>
+
+    <main id="view-stage" class="flex-1 flex flex-col lg:flex-row overflow-y-auto overflow-x-hidden lg:overflow-hidden relative">
+        <section class="w-full lg:w-[62%] h-auto lg:h-full architectural-dots border-b lg:border-b-0 lg:border-r-2 border-antiqueGold/60 flex flex-col justify-between relative overflow-hidden select-none shrink-0">
+            <div class="px-4 sm:px-7 pt-3 pb-1 flex items-center justify-between gap-2 z-10">
+                <div class="flex items-center gap-3 min-w-0 bg-pureWhite border-2 border-antiqueGold/65 px-3.5 py-2 rounded-full shadow-xs">
+                    <span id="stage-part-tag" class="px-3.5 py-1 rounded-full bg-heritageRed text-pureWhite text-xs sm:text-sm font-extrabold tracking-wider uppercase shrink-0 typo-keep">PHẦN I</span>
+                    <span id="stage-part-desc" class="typo-title text-xs sm:text-[15px] font-extrabold text-charcoalInk truncate hidden sm:inline">TOÀN DÂN TỘC ĐOÀN KẾT KHÁNG CHIẾN</span>
+                </div>
+
+                <button onclick="openLightboxModal()" title="Phóng to soi chi tiết độ phân giải cao" class="flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-pureWhite hover:bg-heritageRed hover:text-pureWhite border-2 border-antiqueGold/65 text-xs sm:text-sm font-bold text-charcoalInk shadow-xs transition shrink-0 typo-keep">
+                    <i data-lucide="zoom-in" class="w-4 h-4 text-heritageRed"></i>
+                    <span>Soi chi tiết</span>
+                </button>
+            </div>
+
+            <div id="parallax-stage-zone" class="flex-1 flex items-center justify-center px-3 sm:px-8 py-2 tilt-perspective relative overflow-hidden">
+                <button onclick="stepArtwork(-1)" title="Tác phẩm trước (Phím mũi tên trái)" class="z-20 w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-pureWhite hover:bg-heritageRed text-charcoalInk hover:text-pureWhite border-2 border-antiqueGold/65 shadow-md flex items-center justify-center transition shrink-0 mr-2 sm:mr-5">
+                    <i data-lucide="chevron-left" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                </button>
+
+                <div id="glass-artwork-frame" onclick="openLightboxModal()" class="tilt-card relative max-h-full max-w-[calc(100%-6.5rem)] sm:max-w-[calc(100%-10.5rem)] bg-pureWhite p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl border-2 border-antiqueGold/70 shadow-stage-frame cursor-zoom-in group flex items-center justify-center">
+                    <div class="relative rounded-xl sm:rounded-2xl overflow-hidden border border-hairline bg-galleryCream flex items-center justify-center">
+                        <!-- Hai lớp ảnh (double-buffer) để hoán đổi không nháy trắng, không khựng khung hình -->
+                        <img id="stage-hero-image-a" src="" alt="Tác phẩm triển lãm" decoding="async" fetchpriority="high" class="stage-img-layer max-h-[34vh] sm:max-h-[38vh] lg:max-h-[65vh] w-auto max-w-full object-contain block opacity-100">
+                        <img id="stage-hero-image-b" src="" alt="" decoding="async" class="stage-img-layer absolute inset-0 m-auto max-h-[34vh] sm:max-h-[38vh] lg:max-h-[65vh] w-auto max-w-full object-contain block opacity-0 pointer-events-none">
+                        <div id="glass-glare" class="tilt-glare absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                </div>
+
+                <button onclick="stepArtwork(1)" title="Tác phẩm tiếp theo (Phím mũi tên phải)" class="z-20 w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-pureWhite hover:bg-heritageRed text-charcoalInk hover:text-pureWhite border-2 border-antiqueGold/65 shadow-md flex items-center justify-center transition shrink-0 ml-2 sm:ml-5">
+                    <i data-lucide="chevron-right" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                </button>
+            </div>
+
+            <div class="bg-gradient-to-r from-[#F6E0BC] via-[#FFF9EE] to-[#F3D3A3] border-t-2 border-antiqueGold/65 px-3 sm:px-4 py-2.5 shadow-dock-bar shrink-0 z-10">
+                <div class="flex items-center justify-between gap-2 sm:gap-3 mb-1.5">
+                    <div class="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-mutedInk min-w-0 flex-wrap">
+                        <span class="typo-keep">Băng Chuyền 60 Tác Phẩm</span>
+                        <span class="text-antiqueGold">•</span>
+                        <span class="text-heritageRed typo-keep">Phần I</span>
+                        <span class="text-antiqueGold font-extrabold">|</span>
+                        <span class="text-antiqueGold typo-keep">Phần II</span>
+                    </div>
+                    <input type="range" id="filmstrip-slider" min="0" max="59" value="0" class="w-24 sm:w-44 accent-heritageRed h-1.5 bg-softSlate rounded-lg cursor-pointer shrink-0">
+                </div>
+                <div id="filmstrip-track" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+            </div>
+        </section>
+
+        <aside id="right-placard-aside" class="w-full lg:w-[38%] h-auto lg:h-full placard-warm-surface flex flex-col justify-between lg:overflow-hidden relative">
+            <div class="flex-1 min-h-0 lg:overflow-y-auto px-3.5 sm:px-6 pt-3.5 pb-2 sm:pt-4 sm:pb-2.5 flex flex-col">
+                <div id="museum-placard-card" class="w-full lg:flex-1 lg:min-h-0 lg:overflow-y-auto flex flex-col justify-between space-y-4 placard-card-bg border border-antiqueGold/45 rounded-2xl px-6 sm:px-8 pt-8 sm:pt-10 pb-10 sm:pb-12 shadow-placard-lift">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between gap-2 pb-3 border-b border-antiqueGold/30">
+                            <span id="placard-part-badge" class="px-3.5 py-1.5 rounded-md bg-heritageRed text-pureWhite font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-2xs typo-keep">PHẦN I</span>
+                            <div class="font-mono flex items-baseline gap-1 typo-keep">
+                                <span id="placard-number" class="text-3xl sm:text-[36px] font-extrabold text-charcoalInk tracking-tight">01</span>
+                                <span class="text-sm sm:text-base font-bold text-subtleInk">/ 60</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <div class="flex items-center gap-2 text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.14em] text-heritageRed">
+                                <span class="w-2 h-2 rounded-full bg-heritageRed shrink-0"></span>
+                                <span class="typo-keep">Nội dung chú thích</span>
+                            </div>
+                            <div id="placard-caption" class="caption-copy text-charcoalInk">
+                                Lời bình ngắn gọn, súc tích mô tả bối cảnh và ý nghĩa lịch sử của bức ảnh tư liệu.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="stage-player-dock" class="px-4 sm:px-6 pb-2.5 pt-1 flex justify-end shrink-0">
+                <div id="floating-music-pill" class="w-full flex justify-end z-40 select-none">
+                    <div id="music-pill-expanded" class="hidden relative w-full max-w-[440px] flex items-center gap-3.5 pl-3.5 pr-4 py-2.5 sm:py-3 rounded-2xl bg-gradient-to-r from-[#FFF9E6] to-[#FFF0C2] border-2 border-[#E89B1E] shadow-placard-lift">
+                        <button onclick="togglePlayerCollapse(true)" title="Thu gọn trình phát" class="absolute -top-2.5 -right-2 w-7 h-7 rounded-full bg-[#8B0D0D] hover:bg-heritageRed text-[#FDE047] border-2 border-[#FFF8E6] flex items-center justify-center shadow-sm font-extrabold text-base leading-none transition">−</button>
+
+                        <div id="player-disc" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#B91C1C] to-[#7F1D1D] border-[3px] border-[#E89B1E] shadow-inner flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6 text-[#60A5FA] drop-shadow" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                            </svg>
+                        </div>
+
+                        <div class="min-w-0 flex-1 pr-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <button onclick="selectSong(0)" id="pill-song-btn-0" class="px-3 py-0.5 rounded-full bg-heritageRed text-pureWhite text-xs font-extrabold shadow-2xs transition">Bài 1</button>
+                                <button onclick="selectSong(1)" id="pill-song-btn-1" class="px-3 py-0.5 rounded-full bg-pureWhite text-heritageRed border border-[#E89B1E]/60 text-xs font-extrabold transition">Bài 2</button>
+                            </div>
+                            <div id="pill-song-title" class="font-display font-extrabold text-sm sm:text-base text-[#7F1D1D] truncate leading-snug">Học Bác Từ Những Điều Giản Dị</div>
+                            <div id="pill-song-author" class="text-xs text-mutedInk font-medium truncate leading-tight mt-0.5">Sáng tác: Lê Anh Tú</div>
+                        </div>
+
+                        <button onclick="toggleAmbientAudio()" id="pill-play-btn" title="Phát / Tạm dừng" class="w-12 h-12 sm:w-[52px] sm:h-[52px] rounded-full bg-gradient-to-br from-[#C81E1E] to-[#991B1B] hover:brightness-110 text-pureWhite shadow-md flex items-center justify-center shrink-0 transition active:scale-95">
+                            <svg id="pill-play-icon-play" class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+                            <svg id="pill-play-icon-pause" class="w-6 h-6 fill-current hidden" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                        </button>
+                    </div>
+
+                    <button id="music-pill-collapsed" onclick="togglePlayerCollapse(false)" title="Mở trình phát nhạc" class="ml-auto relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full bg-gradient-to-br from-[#B91C1C] to-[#7F1D1D] border-[3.5px] border-[#E89B1E] shadow-placard-lift flex items-center justify-center hover:scale-105 transition">
+                        <span class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-[#E89B1E] text-[#7F1D1D] font-extrabold text-base flex items-center justify-center shadow-xs">+</span>
+                        <svg id="collapsed-disc-icon" class="w-8 h-8 sm:w-9 sm:h-9 text-[#60A5FA]" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <footer class="px-3.5 sm:px-6 py-3 sm:py-3.5 bg-gradient-to-r from-[#F5E0BE] to-[#EECA94] border-t-2 border-antiqueGold/65 flex flex-wrap items-center justify-between gap-2 sm:gap-2.5 shrink-0">
+                <span class="font-mono text-xs sm:text-sm font-bold text-mutedInk typo-keep">Thư viện Phú Lâm</span>
+
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <button onclick="stepArtwork(-1)" class="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-pureWhite hover:bg-softSlate border border-antiqueGold/55 text-xs sm:text-sm font-extrabold text-charcoalInk shadow-2xs transition typo-keep">
+                        <i data-lucide="arrow-left" class="w-4 h-4 text-heritageRed"></i>
+                        <span>Trước</span>
+                    </button>
+                    <button onclick="stepArtwork(1)" class="flex items-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-heritageRed hover:bg-heritageRedDark text-pureWhite text-xs sm:text-sm font-extrabold shadow-xs transition typo-keep">
+                        <span>Tiếp theo</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </footer>
+        </aside>
+    </main>
+
+    <section id="view-grid" class="hidden flex-1 overflow-y-auto overflow-x-hidden architectural-dots px-3.5 sm:px-8 py-5 sm:py-7">
+        <div class="max-w-[1440px] mx-auto space-y-6">
+            <div class="placard-warm-surface rounded-3xl border-2 border-antiqueGold/60 p-4 sm:p-7 shadow-xs flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em] text-heritageRed typo-keep">Danh Mục Toàn Cảnh</span>
+                        <span class="text-antiqueGold">•</span>
+                        <span class="font-mono text-xs sm:text-sm font-extrabold text-antiqueGold typo-keep">60 Tác Phẩm</span>
+                    </div>
+                    <h2 class="typo-title font-display text-xl sm:text-3xl font-extrabold text-charcoalInk mt-1">
+                        <span class="typo-phrase">Lưới Thẻ Chú Thích</span> <span class="typo-phrase">Bảo Tàng</span>
+                    </h2>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+                    <div class="flex flex-wrap items-center bg-softSlate p-1 rounded-xl border border-antiqueGold/50 gap-1">
+                        <button onclick="setGridFilter('all')" id="grid-filter-all" class="px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg bg-heritageRed text-pureWhite text-xs sm:text-sm font-bold transition typo-keep">Tất cả (60)</button>
+                        <button onclick="setGridFilter(1)" id="grid-filter-1" class="px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-bold text-mutedInk hover:text-charcoalInk transition typo-keep">Phần I (01–20)</button>
+                        <button onclick="setGridFilter(2)" id="grid-filter-2" class="px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-bold text-mutedInk hover:text-charcoalInk transition typo-keep">Phần II (21–60)</button>
+                    </div>
+
+                    <div class="relative sm:w-72">
+                        <i data-lucide="search" class="w-4 h-4 text-subtleInk absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="grid-search-input" oninput="renderMuseumGrid()" placeholder="Tìm số (01-60) hoặc nội dung chú thích..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-pureWhite border border-antiqueGold/55 focus:border-heritageRed text-xs sm:text-sm text-charcoalInk outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <div id="museum-cards-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+        </div>
+    </section>
+
+    <section id="view-cinema" class="hidden flex-1 placard-warm-surface flex flex-col justify-between overflow-y-auto overflow-x-hidden lg:overflow-hidden relative">
+        <div class="w-full h-1.5 bg-softSlate shrink-0">
+            <div id="cinema-progress-bar" class="h-full bg-heritageRed w-0 transition-all duration-100"></div>
+        </div>
+
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 lg:overflow-hidden">
+            <div class="lg:col-span-7 architectural-dots p-4 sm:p-10 flex items-center justify-center overflow-hidden border-b lg:border-b-0 lg:border-r-2 border-antiqueGold/60">
+                <div class="bg-pureWhite p-3 sm:p-4 rounded-3xl border-2 border-antiqueGold/70 shadow-stage-frame max-h-full max-w-full overflow-hidden">
+                    <img id="cinema-hero-img" src="" alt="Trình chiếu" class="max-h-[38vh] sm:max-h-[42vh] lg:max-h-[68vh] w-auto max-w-full object-contain rounded-2xl cinema-pan-zoom">
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 p-4 sm:p-7 lg:overflow-y-auto flex flex-col justify-center placard-warm-surface">
+                <div class="w-full space-y-4 placard-card-bg border border-antiqueGold/45 rounded-2xl px-6 sm:px-8 pt-8 sm:pt-10 pb-10 sm:pb-12 shadow-placard-lift">
+                    <div class="flex items-center justify-between pb-3.5 border-b border-antiqueGold/30">
+                        <span id="cinema-part-pill" class="px-3.5 py-1 rounded-md bg-heritageRed text-pureWhite font-mono text-xs sm:text-sm font-extrabold typo-keep">PHẦN I</span>
+                        <span id="cinema-num-pill" class="font-mono text-xl sm:text-2xl font-extrabold text-charcoalInk typo-keep">01 / 60</span>
+                    </div>
+                    <div class="space-y-2.5">
+                        <div class="flex items-center gap-2 text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.14em] text-heritageRed">
+                            <span class="w-2 h-2 rounded-full bg-heritageRed shrink-0"></span>
+                            <span class="typo-keep">Nội dung chú thích</span>
+                        </div>
+                        <div id="cinema-caption-text" class="caption-copy text-charcoalInk">Lời bình ngắn gọn...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="bg-gradient-to-r from-[#F5E0BE] to-[#EECA94] border-t-2 border-antiqueGold/65 px-3.5 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-2 sm:gap-3 shrink-0">
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <button onclick="toggleCinemaPause()" class="flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-heritageRed text-pureWhite text-xs sm:text-sm font-extrabold shadow-xs typo-keep">
+                    <i data-lucide="pause" id="cinema-play-icon" class="w-4 h-4"></i>
+                    <span id="cinema-play-text">Đang trình chiếu</span>
+                </button>
+                <button onclick="stepCinema(-1)" class="p-2.5 sm:p-3 rounded-xl bg-pureWhite border border-antiqueGold/55 hover:bg-softSlate text-charcoalInk shadow-2xs"><i data-lucide="skip-back" class="w-4 h-4"></i></button>
+                <button onclick="stepCinema(1)" class="p-2.5 sm:p-3 rounded-xl bg-pureWhite border border-antiqueGold/55 hover:bg-softSlate text-charcoalInk shadow-2xs"><i data-lucide="skip-forward" class="w-4 h-4"></i></button>
+            </div>
+            <button onclick="switchView('stage')" class="px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-heritageRedDark text-pureWhite text-xs sm:text-sm font-extrabold shadow-xs typo-keep">Quay lại Sân Khấu</button>
+        </footer>
+    </section>
+
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden placard-warm-surface/95 flex flex-col">
+        <div class="px-4 sm:px-6 py-3.5 border-b border-antiqueGold/60 flex items-center justify-between gap-3 bg-pureWhite">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <span id="lb-part-badge" class="px-3 py-1 rounded-md bg-heritageRed text-pureWhite font-mono text-xs font-extrabold shrink-0">PHẦN I</span>
+                <span id="lb-num-badge" class="font-mono text-sm font-extrabold text-charcoalInk shrink-0">#01 / 60</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="zoomLightbox(-0.35)" class="p-2.5 rounded-xl bg-softSlate hover:bg-hairline text-charcoalInk" title="Thu nhỏ"><i data-lucide="zoom-out" class="w-4 h-4"></i></button>
+                <span id="lb-zoom-label" class="font-mono text-xs font-bold min-w-[46px] text-center">100%</span>
+                <button onclick="zoomLightbox(0.35)" class="p-2.5 rounded-xl bg-softSlate hover:bg-hairline text-charcoalInk" title="Phóng to"><i data-lucide="zoom-in" class="w-4 h-4"></i></button>
+                <button onclick="closeLightboxModal()" class="ml-2 p-2.5 rounded-xl bg-heritageRed text-pureWhite hover:bg-heritageRedDark transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+        </div>
+        <div class="flex-1 architectural-dots overflow-auto flex items-center justify-center p-6">
+            <img id="lb-image" src="" alt="Soi chi tiết" class="max-h-[82vh] w-auto object-contain rounded-2xl shadow-stage-frame transition-transform duration-200 origin-center">
+        </div>
+    </div>
+
+    <div id="toast-box" class="fixed bottom-4 left-4 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-heritageRedDark text-pureWhite px-4 py-3 rounded-2xl shadow-stage-frame flex items-center gap-2.5 max-w-sm">
+        <span class="w-2 h-2 rounded-full bg-amber-300 shrink-0"></span>
+        <span id="toast-text" class="text-xs font-semibold">Thông báo</span>
+    </div>
+
+    <script id="smart-typography-engine">
+        function escapeHTML(str) {
+            return str ? String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;") : "";
+        }
+
+        const TYPO_COMPOSITE_DICT = [
+            ["Chủ tịch nước", "Cộng hòa", "xã hội chủ nghĩa", "Việt Nam"],
+            ["Cộng hòa", "xã hội chủ nghĩa", "Việt Nam"],
+            ["Việt Nam", "Dân chủ Cộng hòa"],
+            ["Đảng Cộng sản", "Việt Nam"],
+            ["Đoàn Thanh niên", "Cộng sản", "Hồ Chí Minh"],
+            ["Ủy ban Mặt trận Tổ quốc", "Việt Nam"],
+            ["Mặt trận Dân tộc", "Giải phóng miền Nam", "Việt Nam"],
+            ["Quân đội nhân dân", "Việt Nam"],
+            ["Hải quân nhân dân", "Việt Nam"],
+            ["Quân lực", "Việt Nam Cộng hòa"],
+            ["Ban Chấp hành", "Trung ương Đảng"],
+            ["Ủy ban Kháng chiến", "Nam bộ"],
+            ["Hội đồng nhân dân", "- Ủy ban nhân dân", "Thành phố Hồ Chí Minh"],
+            ["Ủy ban nhân dân", "Thành phố Hồ Chí Minh"],
+            ["Hội đồng nhân dân", "Thành phố Hồ Chí Minh"],
+            ["Đoàn đại biểu", "Quốc hội"],
+            ["Tập đoàn Đường sắt", "quốc gia Việt Nam"],
+            ["Tổng Công ty", "Cảng hàng không", "Việt Nam"],
+            ["Tổng Công ty Bưu điện", "Việt Nam"],
+            ["Hiệp hội Lương thực", "Việt Nam"],
+            ["Tập đoàn Công nghệ -", "Viễn thông Quân đội"],
+            ["Bệnh viện đa khoa", "Đức Giang"],
+            ["Trang trại Bò sữa", "Vinamilk Tây Ninh"],
+            ["Trung tâm Cung ứng", "Dịch vụ", "Thư viện Phú Lâm"],
+            ["Cảng hàng không", "quốc tế Long Thành"],
+            ["Sân vận động Quốc gia", "Mỹ Đình"],
+            ["Công viên Bờ sông", "Sài Gòn"],
+            ["Khu Công nghiệp", "Nhơn Trạch 1"],
+            ["Khu Công nghiệp", "Hiệp Phước"],
+            ["Khu Công nghiệp", "VSIP Nghệ An"],
+            ["Khu kinh tế", "Vũng Áng"],
+            ["Khu liên hợp", "Thể dục Thể thao", "Quốc gia Rạch Chiếc"],
+            ["Đại hội đại biểu", "toàn quốc", "lần thứ XIV"],
+            ["Đại hội Thể thao", "toàn quốc", "lần thứ X"],
+            ["Hội nghị Cấp cao", "Mekong - Nhật Bản"],
+            ["Ngày hội Đại đoàn kết", "toàn dân tộc"],
+            ["Olympic Trí tuệ", "nhân tạo quốc tế"],
+            ["Cuộc Tổng tiến công", "và nổi dậy", "Xuân Mậu Thân"],
+            ["Không quân và Tên lửa", "Việt Nam"],
+            ["Hải đội Dân quân", "thường trực"],
+            ["Đồng bằng", "sông Cửu Long"],
+            ["Công ty Trách nhiệm", "hữu hạn"],
+            ["Sài Gòn - Chợ Lớn", "- Gia Định"],
+            ["Thành phố", "Sài Gòn - Gia Định"],
+            ["Thành phố", "Sài Gòn – Gia Định"],
+            ["Thành phố", "Hồ Chí Minh"],
+            ["Chủ tịch", "Hồ Chí Minh"],
+            ["Chiến dịch", "Điện Biên Phủ"],
+            ["Chiến dịch", "Biên Giới"],
+            ["Tuyên ngôn", "Độc lập"],
+            ["Toàn quốc", "kháng chiến"],
+            ["Hiệp định", "Giơ-ne-vơ"],
+            ["Hiệp định", "Sơ bộ"],
+            ["Quảng trường", "Ba Đình"],
+            ["Cảnh sát biển", "Việt Nam"],
+            ["Bộ Tư lệnh", "Quân khu 7"],
+            ["Bộ Tư lệnh", "Cảnh vệ"],
+            ["Bộ Tư lệnh", "Thành phố"],
+            ["Ngày Văn hóa", "Việt Nam"],
+            ["Luật Phát triển", "đô thị"],
+            ["Cảng quốc tế", "Long An"],
+            ["Cụm Y tế", "Tân Kiên"],
+            ["Thư viện", "Phú Lâm"],
+            ["Long Thành", "- Dầu Giây"],
+            ["Trung Lương", "- Mỹ Thuận"],
+            ["Hoàng Sa", "– Trường Sa"],
+            ["Hoàng Sa", "- Trường Sa"],
+            ["Nhà nước", "công - nông"],
+            ["Đoàn viên", "thanh niên"],
+            ["Lưới Thẻ Chú Thích", "Bảo Tàng"]
+        ].sort((a, b) => b.join(" ").length - a.join(" ").length);
+
+        const TYPO_SINGLE_DICT = [
+            "Đảng Cộng sản",
+            "Chính phủ Việt Nam",
+            "Chính phủ Lâm thời",
+            "Quốc hội Việt Nam",
+            "Quốc hội Khóa XVI",
+            "Ủy ban nhân dân",
+            "Hội đồng nhân dân",
+            "Trung ương Đảng",
+            "Bộ Chính trị",
+            "Tổng Bí thư",
+            "Chủ tịch Quốc hội",
+            "Thủ tướng Chính phủ",
+            "Thủ tướng Nhật Bản",
+            "Chủ tịch nước",
+            "Phó Bí thư Thành ủy",
+            "Bí thư Thành ủy",
+            "Tổng Bí thư Đảng",
+            "Quân Giải phóng",
+            "Bộ Tổng tham mưu",
+            "Tổng cục Chính trị",
+            "Quân chủng Hải quân",
+            "Bộ đội Biên phòng",
+            "Công an Thành phố",
+            "Bộ Công thương",
+            "Bộ Xây dựng",
+            "Quốc hội",
+            "Hồ Chí Minh",
+            "Võ Nguyên Giáp",
+            "Phạm Văn Đồng",
+            "Nguyễn Ái Quốc",
+            "Nguyễn Trọng Nghĩa",
+            "Nguyễn Phước Lộc",
+            "Trần Thanh Mẫn",
+            "Nguyễn Chí Dũng",
+            "Trần Lưu Quang",
+            "Dương Văn Minh",
+            "Trương Mỹ Hoa",
+            "Lê Minh Hưng",
+            "Hồ Quang Cua",
+            "Ilham Aliyev",
+            "Takaichi Sanae",
+            "Đờ-cát-xtơ-ri",
+            "Hoàng Diệu",
+            "Trần Thành",
+            "Ních-Xơn",
+            "Đỗ Hà Nam",
+            "Lê Anh Tú",
+            "Tô Lâm",
+            "TOÀN QUỐC KHÁNG CHIẾN",
+            "ĐOÀN KẾT KHÁNG CHIẾN",
+            "THỜI ĐẠI MỚI",
+            "VIỆT NAM",
+            "Tạm ước",
+            "Thủ đô Phnom Penh",
+            "Sài Gòn - Gia Định",
+            "Sài Gòn – Gia Định",
+            "sân bay Long Thành",
+            "Vũng Áng - Bùng",
+            "Thủ đô Hà Nội",
+            "Pháo đài Láng",
+            "Thành phố Đà Nẵng",
+            "thành phố Đồng Nai",
+            "thành phố Huế",
+            "Dinh Độc Lập",
+            "Bến Nhà Rồng",
+            "Điện Biên Phủ",
+            "Bắc Trung Bộ",
+            "làng Vạn Phúc",
+            "chợ Bến Thành",
+            "Cảng Cửa Lò",
+            "ga Đồng Hới",
+            "Rạch Miễu 2",
+            "Vành đai 3",
+            "Đông Nam Á",
+            "Việt Nam",
+            "Hà Nội",
+            "Sài Gòn",
+            "Đà Nẵng",
+            "Hải Phòng",
+            "Cam Ranh",
+            "Khánh Hòa",
+            "Đồng Nai",
+            "Long An",
+            "Tây Ninh",
+            "Bình Lợi",
+            "Mỹ Tho",
+            "Chợ Gạo",
+            "Long Bình Điền",
+            "Đông Khê",
+            "Đồng Khởi",
+            "Ấp Bắc",
+            "Bình Giã",
+            "Đồng Xoài",
+            "Vạn Phúc",
+            "Bến Thành",
+            "Nhơn Trạch",
+            "Hiệp Phước",
+            "Vũng Áng",
+            "Hà Tĩnh",
+            "Chu Lai",
+            "Nghệ An",
+            "Hưng Yên",
+            "Nghĩa Trung",
+            "Phnom Penh",
+            "Campuchia",
+            "Cửa Lò",
+            "Đồng Hới",
+            "Quảng Trị",
+            "Phong Nha",
+            "Long Thành",
+            "Mỹ Đình",
+            "Bắc Kinh",
+            "Trung Quốc",
+            "Đức Giang",
+            "Tân Kiên",
+            "Tân Nhựt",
+            "Quân khu 7",
+            "Lâm Đồng",
+            "Đồng Tháp",
+            "Vĩnh Long",
+            "Rạch Chiếc",
+            "Việt Bắc",
+            "sông Tiền",
+            "Pa-ri",
+            "Nhật Bản",
+            "Philippines",
+            "Azerbaijan",
+            "Hoa Kỳ",
+            "Pháp",
+            "Huế",
+            "Mỹ",
+            "Vietnam Airlines",
+            "Vietnam Post",
+            "công - nông",
+            "công – nông",
+            "Mỹ - Diệm",
+            "Đông – Tây",
+            "GlobalGAP",
+            "3D mapping",
+            "Boeing 787",
+            "Gạo ST25",
+            "Vinamilk",
+            "VinFast",
+            "Viettel",
+            "Coherent",
+            "Thaco",
+            "ST25",
+            "5G"
+        ].sort((a, b) => b.length - a.length);
+
+        const TYPO_COMPOSITE_PATTERNS = TYPO_COMPOSITE_DICT.map(chunks => ({
+            chunks,
+            fullText: chunks.join(" "),
+            regex: new RegExp(
+                "(?<![\\p{L}\\p{N}\\uE000\\uE001])([(«“\"']?)(" +
+                chunks.join(" ").replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+") +
+                ")([.,;:!?…”»\"')]*)(?![\\p{L}\\p{N}\\uE000\\uE001])",
+                "gu"
+            )
+        }));
+
+        const TYPO_SINGLE_PATTERNS = TYPO_SINGLE_DICT.map(phrase => ({
+            phrase,
+            regex: new RegExp(
+                "(?<![\\p{L}\\p{N}\\uE000\\uE001])([(«“\"']?)(" +
+                phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+                ")([.,;:!?…”»\"')]*)(?![\\p{L}\\p{N}\\uE000\\uE001])",
+                "gu"
+            )
+        }));
+
+        function normalizeCaption(text) {
+            return String(text || "")
+                .replace(/\u00A0/g, " ")
+                .replace(/\u2011/g, "-")
+                .replace(/\r\n/g, "\n")
+                .replace(/\s+(Ảnh:)/g, "\n$1")
+                .replace(/([^\n])\n(?!Ảnh:)([^\n])/g, "$1 $2")
+                .replace(/[ \t]{2,}/g, " ")
+                .trim();
+        }
+
+        function plainTextForSearch(text) {
+            return String(text || "").replace(/\u00A0/g, " ").replace(/\u2011/g, "-").toLowerCase();
+        }
+
+        function formatSmartLine(lineText, isTitle = false) {
+            const tokens = [];
+            const putToken = (html, plainLen) => {
+                const idx = tokens.length;
+                tokens.push({ html, plainLen });
+                return `\uE000${idx}\uE001`;
+            };
+            const wrapSpan = (cls, text) => putToken(`<span class="${cls}">${escapeHTML(text)}</span>`, text.length);
+            const wrapComposite = (chunks, lead, trail, cls = "typo-keep") => {
+                const parts = chunks.map((c, i) => {
+                    const txt = (i === 0 ? (lead || "") : "") + c + (i === chunks.length - 1 ? (trail || "") : "");
+                    return `<span class="${cls}">${escapeHTML(txt)}</span>`;
+                });
+                const totalLen = (lead || "").length + chunks.join(" ").length + (trail || "").length;
+                return putToken(parts.join(" "), totalLen);
+            };
+            const hasToken = (s) => /[\uE000\uE001]/.test(s);
+
+            let s = String(lineText || "").trim();
+            if (!s) return "";
+
+            s = s.replace(/([“"«])([^”"»\n\uE000\uE001]{2,26})([”"»])([.,;:!?)]*)/g, (m, q1, body, q2, trail) => {
+                if (hasToken(body)) return m;
+                return wrapSpan("typo-phrase", q1 + body + q2 + trail);
+            });
+
+            s = s.replace(/(?<![\p{L}\p{N}\uE000\uE001])(\d{1,2}\s+giờ\s+\d{1,2}\s+phút)\s+([Nn]gày\s+\d{1,2}\s+tháng\s+\d{1,2}\s+năm\s+\d{4})([.,;:!?)]*)/gu,
+                (m, t1, t2, trail) => wrapComposite([t1, t2], "", trail, "typo-date")
+            );
+
+            s = s.replace(/(?<![\p{L}\p{N}\uE000\uE001])([(«“"']?)(Cách mạng\s+[Tt]háng\s+Tám)\s+(năm\s+\d{4})([.,;:!?…”»"')]*)/gu,
+                (m, lead, ev, yr, trail) => wrapComposite([ev, yr], lead, trail, "typo-keep")
+            );
+            s = s.replace(/(?<![\p{L}\p{N}\uE000\uE001])([(«“"']?)(Cách mạng\s+[Tt]háng\s+Tám)([.,;:!?…”»"')]*)(?![\p{L}\p{N}\uE000\uE001])/gu,
+                (m, lead, ev, trail) => wrapSpan("typo-keep", lead + ev + trail)
+            );
+            s = s.replace(/(?<![\p{L}\p{N}\uE000\uE001])([(«“"']?)(Chiến thắng)\s+(Điện Biên Phủ)\s+(năm\s+\d{4})([.,;:!?…”»"')]*)/gu,
+                (m, lead, ev1, ev2, yr, trail) => wrapComposite([ev1, ev2, yr], lead, trail, "typo-keep")
+            );
+            s = s.replace(/(?<![\p{L}\p{N}\uE000\uE001])([(«“"']?)(Hiệp định\s+Giơ-ne-vơ)\s+(năm\s+\d{4})([.,;:!?…”»"')]*)/gu,
+                (m, lead, ev, yr, trail) => wrapComposite([ev, yr], lead, trail, "typo-keep")
+            );
+            s = s.replace(/(?<![\p{L}\p{N}\uE000\uE001])([(«“"']?)(Hiệp định\s+Sơ bộ)\s+(\d{1,2}\/\d{1,2}\/\d{2,4})([.,;:!?…”»"')]*)/gu,
+                (m, lead, ev, dt, trail) => wrapComposite([ev, dt], lead, trail, "typo-keep")
+            );
+            s = s.replace(/(?<![\p{L}\p{N}\uE000\uE001])([(«“"']?)(Tạm ước\s+\d{1,2}\/\d{1,2}\/\d{2,4})([.,;:!?…”»"')]*)/gu,
+                (m, lead, txt, trail) => wrapSpan("typo-date", lead + txt + trail)
+            );
+
+            s = s.replace(/(?<![\p{L}\p{N}\uE000\uE001])([(«“"']?)(\d{1,2}\/\d{1,2}\/\d{4}\s*[–—-]\s*\d{1,2}\/\d{1,2}\/\d{4})([.,;:!?…”»"')]*)(?![\p{L}\p{N}\uE000\uE001])/gu,
+                (m, lead, dt, trail) => wrapSpan("typo-date", lead + dt + trail)
+            );
+            s = s.replace(/(?<![\p{L}\p{N}\uE000\uE001])([(«“"']?)(\d{1,2}\/\d{1,2}\/\d{2,4})([.,;:!?…”»"')]*)(?![\p{L}\p{N}\uE000\uE001])/gu,
+                (m, lead, dt, trail) => wrapSpan("typo-date", lead + dt + trail)
+            );
+
+            s = s.replace(/(?<![\p{L}\p{N}\uE000\uE001])([(«“"']?)((?:(?:[Gg]iai đoạn|[Nn]ăm học|[Tt]hời kỳ)\s+)?\d{4}\s*[–—-]\s*\d{4})([.,;:!?…”»"')]*)(?![\p{L}\p{N}\uE000\uE001])/gu,
+                (m, lead, yr, trail) => wrapSpan("typo-date", lead + yr + trail)
+            );
+
+            s = s.replace(/(?<![\p{L}\p{N}\uE000\uE001])([(«“"']?)([Nn]gày\s+\d{1,2})\s+(tháng\s+\d{1,2}\s+năm\s+\d{4})([.,;:!?…”»"')]*)(?![\p{L}\p{N}\uE000\uE001])/gu,
+                (m, lead, d1, d2, trail) => wrapComposite([d1, d2], lead, trail, "typo-date")
+            );
+            s = s.replace(/(?<![\p{L}\p{N}\uE000\uE001])([(«“"']?)((?:\d{1,2}\s+)?[Tt]háng\s+\d{1,2}\s+năm\s+\d{4})([.,;:!?…”»"')]*)(?![\p{L}\p{N}\uE000\uE001])/gu,
+                (m, lead, dt, trail) => wrapSpan("typo-date", lead + dt + trail)
+            );
+
+            s = s.replace(/(?<![\p{L}\p{N}\uE000\uE001])([(«“"']?)((?:[Kk]ỷ niệm\s+)?\d+\s+năm|[Tt]hế kỷ\s+(?:[IVXLCDM]+|\d+)|[Tt]hập niên\s+\d{2,4}s?|\d+\s+ngày đêm|\d{1,2}\s+giờ\s+\d{1,2}\s+phút|(?:[Cc]uối|[Đđ]ầu)\s+năm\s+\d{4}|(?:[Nn]gày|[Đđ]êm)\s+\d{1,2}|[Tt]háng\s+(?:\d{1,2}|Tám|Giêng|Chạp)|[Nn]ăm\s+\d{4})([.,;:!?…”»"')]*)(?![\p{L}\p{N}\uE000\uE001])/gu,
+                (m, lead, dt, trail) => wrapSpan("typo-date", lead + dt + trail)
+            );
+
+            for (const entry of TYPO_COMPOSITE_PATTERNS) {
+                s = s.replace(entry.regex, (m, lead, body, trail) => {
+                    if (hasToken(body)) return m;
+                    return wrapComposite(entry.chunks, lead, trail, "typo-keep");
+                });
+            }
+
+            s = s.replace(/(?<![\p{L}\p{N}\uE000\uE001])([(«“"']?)((?:Thành phố|Thủ đô|Tỉnh|Quận|Huyện|Thị xã|Phường|Xã|Ấp|Làng|Cảng|Sông|Sân bay|Ga|tỉnh|thành phố|quận|huyện|thị xã|phường|xã|ấp|làng|cảng|sông|ga|Đồng chí|Tướng|Ông|Bà|ông|bà)\s+[A-ZÀ-ỸĐ][\p{L}\d-]*(?:\s+[A-ZÀ-ỸĐ][\p{L}\d-]*){0,2})([.,;:!?…”»"')]*)(?![\p{L}\p{N}\uE000\uE001])/gu,
+                (m, lead, body, trail) => {
+                    if (hasToken(body) || body.length > 24) return m;
+                    return wrapSpan("typo-keep", lead + body + trail);
+                }
+            );
+
+            for (const entry of TYPO_SINGLE_PATTERNS) {
+                s = s.replace(entry.regex, (m, lead, body, trail) => {
+                    if (hasToken(body)) return m;
+                    return wrapSpan("typo-keep", lead + body + trail);
+                });
+            }
+
+            s = s.replace(/(?<![\p{L}\p{N}\uE000\uE001])([(«“"']?)((?:lần thứ|khóa|Khóa|Lữ đoàn|Quân đoàn|Tiểu đoàn|Quân khu|số hiệu|Khoản|Điều|Chương)\s+(?:\d+|[IVXLCDM]+|[A-Z]+\d+))([.,;:!?…”»"')]*)(?![\p{L}\p{N}\uE000\uE001])/gu,
+                (m, lead, body, trail) => hasToken(body) ? m : wrapSpan("typo-keep", lead + body + trail)
+            );
+
+            s = s.replace(/(?<![\p{L}\p{N}\uE000\uE001])([(«“"']?)((?:Nguyễn|Trần|Lê|Phạm|Hoàng|Huỳnh|Phan|Vũ|Võ|Đặng|Bùi|Đỗ|Hồ|Ngô|Dương|Lý|Đinh|Trịnh|Đoàn|Tôn|Tô|Trương|Lưu|Mai|Chu|Cao|Thái|Tạ|Hà|Nghiêm|Vương)\s+[A-ZÀ-ỸĐ][\p{L}-]+(?:\s+[A-ZÀ-ỸĐ][\p{L}-]+){1,2})([.,;:!?…”»"')]*)(?![\p{L}\p{N}\uE000\uE001])/gu,
+                (m, lead, body, trail) => {
+                    if (hasToken(body) || body.length > 24) return m;
+                    return wrapSpan("typo-keep", lead + body + trail);
+                }
+            );
+
+            s = s.replace(/(?<![\p{L}\p{N}\uE000\uE001])([(«“"']?)(\d+(?:[.,\/]\d+)*\s*(?:triệu USD|tỷ đồng|sản phẩm\/năm|khán giả|nghệ sĩ|đại biểu|gian hàng|thành phố|thị xã|cán bộ|Huy chương Vàng|Huy chương Bạc|Huy chương Đồng|Giải Khuyến khích|đoàn|môn|nội dung|ha|km|%|USD)\b|\d+(?:[.,]\d+)?(?:km|ha|%|USD)\b|[A-ZÀ-ỸĐ0-9][\p{L}\d]*(?:-[\p{L}\d]+){1,3})([.,;:!?…”»"')]*)(?![\p{L}\p{N}\uE000\uE001])/gu,
+                (m, lead, body, trail) => {
+                    if (hasToken(body) || body.length > 24) return m;
+                    return wrapSpan("typo-keep", lead + body + trail);
+                }
+            );
+
+            s = s.replace(/(?<![\p{L}\p{N}\/\.\uE000\uE001])([(«“"']?)((?:1[89]\d{2}|20\d{2}))([.,;:!?…”»"')]*)(?![\p{L}\p{N}\/\.\uE000\uE001])/gu,
+                (m, lead, yr, trail) => wrapSpan("typo-date", lead + yr + trail)
+            );
+
+            s = s.replace(/[^\s\uE000\uE001]{28,}/g, (m) => wrapSpan("typo-long-token", m));
+
+            const words = s.split(" ");
+            if (words.length >= 2) {
+                const last = words[words.length - 1];
+                const prev = words[words.length - 2];
+                if (!hasToken(last) && !hasToken(prev) && (prev.length + 1 + last.length) <= (isTitle ? 18 : 14)) {
+                    const merged = wrapSpan("typo-keep", prev + " " + last);
+                    s = words.slice(0, -2).concat(merged).join(" ");
+                } else if (!hasToken(last) && /^\uE000(\d+)\uE001$/.test(prev)) {
+                    const prevTok = tokens[Number(/^\uE000(\d+)\uE001$/.exec(prev)[1])];
+                    if (prevTok && prevTok.plainLen + 1 + last.length <= 16 && !prevTok.html.includes("</span> <span")) {
+                        const merged = putToken(prevTok.html.replace(/<\/span>$/, " " + escapeHTML(last) + "</span>"), prevTok.plainLen + 1 + last.length);
+                        s = words.slice(0, -2).concat(merged).join(" ");
+                    }
+                }
+            }
+
+            const parts = s.split(/(\uE000\d+\uE001)/g);
+            return parts.map(part => {
+                const match = /^\uE000(\d+)\uE001$/.exec(part);
+                if (match) return tokens[Number(match[1])].html;
+                return escapeHTML(part);
+            }).join("");
+        }
+
+        function formatSmartHTML(text) {
+            const clean = normalizeCaption(text);
+            if (!clean) return "";
+            return clean.split("\n").map(line => formatSmartLine(line, false)).join("\n");
+        }
+
+        function formatSmartPlacardHTML(text) {
+            const clean = normalizeCaption(text);
+            if (!clean) return "";
+            const lines = clean.split("\n").filter(Boolean);
+            const leadLines = [];
+            const photoLines = [];
+            for (const line of lines) {
+                if (/^Ảnh:\s*/i.test(line)) photoLines.push(line);
+                else leadLines.push(line);
+            }
+            let html = "";
+            if (leadLines.length) {
+                html += `<div class="caption-lead">${leadLines.map(l => formatSmartLine(l, false)).join("<br>")}</div>`;
+            }
+            for (const pl of photoLines) {
+                const body = pl.replace(/^Ảnh:\s*/i, "");
+                html += `<div class="caption-photo-note"><span class="caption-photo-prefix">Ảnh:</span>${formatSmartLine(body, false)}</div>`;
+            }
+            return html;
+        }
+
+        function formatSmartTitleHTML(text) {
+            const clean = String(text || "").replace(/\u00A0/g, " ").replace(/[ \t]{2,}/g, " ").trim();
+            if (!clean) return "";
+            return formatSmartLine(clean, true);
+        }
+    </script>
+
+    <script>
+        const partsConfig = {
+            splitIndex: 20,
+            part1Title: "TOÀN DÂN TỘC ĐOÀN KẾT KHÁNG CHIẾN",
+            part1Subtitle: "Từ Tuyên ngôn Độc lập 2/9/1945, Toàn quốc kháng chiến 19/12/1946 đến đại thắng 30/4/1975.",
+            part2Title: "VIỆT NAM PHÁT HUY TINH THẦN TOÀN QUỐC KHÁNG CHIẾN TRONG THỜI ĐẠI MỚI",
+            part2Subtitle: "Tự cường, tự tin tiến mạnh trong kỷ nguyên vươn mình của dân tộc vì hòa bình, độc lập, phồn vinh, hạnh phúc."
+        };
+
+        const CONCISE_EXHIBITS = [
+            { caption: "Ngày 02 tháng 9 năm 1945, tại Quảng trường Ba Đình - Hà Nội, Chủ tịch Hồ Chí Minh thay mặt Chính phủ Lâm thời trịnh trọng đọc bản Tuyên ngôn Độc lập, khai sinh nước Việt Nam Dân chủ Cộng hòa, Nhà nước công - nông đầu tiên ở Đông Nam Á, mở ra một kỷ nguyên mới trong lịch sử dân tộc Việt Nam - kỷ nguyên độc lập, tự do." },
+            { caption: "Giai đoạn 1945 - 1946 là một trong những quãng thời gian thử thách khắc nghiệt nhất đối với chính quyền non trẻ Việt Nam Dân chủ Cộng hòa mới giành được độc lập: giặc đói, giặc dốt, thù trong giặc ngoài, nền kinh tế kiệt quệ... Giữa tình thế “ngàn cân treo sợi tóc”, Chính phủ cách mạng dưới sự lãnh đạo của Trung ương Đảng và Chủ tịch Hồ Chí Minh đã thể hiện trí tuệ, bản lĩnh chính trị, tư duy chiến lược và năng lực điều hành đặc biệt xuất sắc, chèo lái đưa đất nước vượt qua những thời khắc lịch sử đầy cam go.\nẢnh: Hưởng ứng lời kêu gọi của Chủ tịch Hồ Chí Minh, Nhân dân khắp nơi góp gạo chống giặc đói." },
+            { caption: "Lớp bình dân học vụ do thanh niên tổ chức những ngày đầu sau khi Cách mạng Tháng Tám thành công." },
+            { caption: "Đêm 22 rạng sáng ngày 23 tháng 9 năm 1945, thực dân Pháp nổ súng tấn công trụ sở chính quyền cách mạng tại Sài Gòn, chính thức xâm lược nước ta lần thứ hai. Hưởng ứng lời kêu gọi của Ủy ban Kháng chiến Nam bộ, Nhân dân miền Nam tiếp tục đứng lên chống kẻ thù xâm lược.\nẢnh: Nhân dân Sài Gòn - Chợ Lớn - Gia Định biểu tình chống thực dân Pháp trước chợ Bến Thành." },
+            { caption: "Ngày 06 tháng 01 năm 1946, cuộc Tổng tuyển cử đầu tiên theo nguyên tắc dân chủ, trực tiếp và bỏ phiếu kín đã thành công rực rỡ, khai sinh Quốc hội của nước Việt Nam Dân chủ Cộng hòa (nay là Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam). Sự kiện đã đi vào lịch sử nước nhà như một mốc son chói lọi, khẳng định quyền tự quyết của dân tộc, mở ra một kỷ nguyên mới của độc lập, tự do và dân chủ.\nẢnh: Cử tri ngoại thành Hà Nội hăng hái tham gia bầu cử Quốc hội nước Việt Nam Dân chủ Cộng hòa, ngày 06 tháng 01 năm 1946." },
+            { caption: "Mít tinh của Nhân dân Sài Gòn – Gia Định chống âm mưu chia cắt đất nước của thực dân Pháp, năm 1946." },
+            { caption: "Tạm ước 14/9/1946 là một giải pháp chính trị linh hoạt, tài tình nhằm bảo vệ Hiệp định Sơ bộ 6/3/1946, kéo dài thêm một khoảng thời gian hòa bình quý giá, giúp Việt Nam tiếp tục xây dựng, củ cố lực lượng cho tới ngày Toàn quốc kháng chiến.\nẢnh: Chủ tịch Hồ Chí Minh ký Tạm ước 14/9/1946 tại Pa-ri, Pháp." },
+            { caption: "Từ cuối năm 1945 đến cuối năm 1946, thực dân Pháp đã khước từ mọi thiện chí hòa bình của ta khi liên tiếp bội ước, phá bỏ mọi thỏa thuận đã ký (Hiệp định Sơ bộ 6/3/1946 và Tạm ước 14/9/1946), liên tục nổ súng gây hấn, chống phá cách mạng, đàn áp Nhân dân ta." },
+            { caption: "Ngày 19 tháng 12 năm 1946, Chủ tịch Hồ Chí Minh ra lời kêu gọi Toàn quốc kháng chiến, với tinh thần “Quyết tử cho Tổ quốc quyết sinh”, “Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước, chứ nhất định không chịu làm nô lệ”.\nẢnh: Ngôi nhà ở làng Vạn Phúc – Nơi Chủ tịch Hồ Chí Minh viết lời kêu gọi và bút tích lời kêu gọi Toàn quốc kháng chiến của Người." },
+            { caption: "Pháo đài Láng - Nơi nổ loạt đạn pháo đầu tiên mở đầu Toàn quốc kháng chiến, ngày 19 tháng 12 năm 1946." },
+            { caption: "Chiến sĩ Trần Thành, Đoàn viên thanh niên cứu quốc Hoàng Diệu ôm bom ba càng, sẵn sàng tiêu diệt xe tăng địch trên đường phố Hà Nội, ngày 23 tháng 12 năm 1946." },
+            { caption: "Một Công binh xưởng tại Long An chế tạo vũ khí cung cấp cho lực lượng vũ trang đánh Pháp, năm 1946." },
+            { caption: "Trận phá xe quân Pháp tại xã Long Bình Điền, huyện Chợ Gạo của Tiểu đoàn 305 Mỹ Tho, tháng 7 năm 1947." },
+            { caption: "Đồn của thực dân Pháp tại Đông Khê bị quân ta tiêu diệt trong Chiến dịch Biên Giới, năm 1950." },
+            { caption: "Ngày 07 tháng 5 năm 1954, Chiến dịch Điện Biên Phủ kết thúc thắng lợi, lá cờ “Quyết chiến, Quyết thắng” của Quân đội nhân dân Việt Nam tung bay trên nóc hầm Tướng Đờ-cát-xtơ-ri (Pháp)." },
+            { caption: "Phong trào đấu tranh của học sinh, sinh viên và Nhân dân lao động miền Nam chống Mỹ - Diệm diễn ra liên tục đòi thi hành Hiệp định Giơ-ne-vơ năm 1954, hiệp thương tổng tuyển cử thống nhất đất nước, bảo vệ hòa bình và các quyền tự do, dân sinh, dân chủ." },
+            { caption: "Những chiến công vang dội ở Đồng Khởi, Ấp Bắc, Bình Giã, Đồng Xoài… đánh dấu sự chuyển mình của cách mạng miền Nam trong tiến trình lịch sử kháng chiến chống Mỹ cứu nước, là kết quả chiến đấu, hy sinh của quân, dân miền Nam dưới sự lãnh đạo của Đảng và ngọn cờ tập hợp, đoàn kết của Mặt trận Dân tộc Giải phóng miền Nam Việt Nam.\nẢnh: Quân Giải phóng tấn công vào trận địa Đồng Xoài, năm 1965." },
+            { caption: "Năm 1968, quân và dân ta đồng loạt mở Cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân, đánh địch ở 04 thành phố, 37 thị xã và hàng trăm thị trấn, gây thiệt hại nghiêm trọng cho các cơ quan đầu não Trung ương, địa phương của địch; báo hiệu sự thất bại thảm hại chiến lược “Chiến tranh cục bộ” của đế quốc Mỹ ở miền Nam.\nẢnh: Quân Giải phóng tiến đánh Bộ Tổng tham mưu Quân lực Việt Nam Cộng hòa, năm 1968." },
+            { caption: "Bị thất bại nặng nề trên chiến trường miền Nam, ngày 18 tháng 12 năm 1972, Tổng thống Mỹ Ních-Xơn đã chỉ đạo không quân Mỹ điên cuồng đánh phá Hà Nội, Hải Phòng… Sau 12 ngày đêm chiến đấu, bảo vệ miền Bắc xã hội chủ nghĩa, quân và dân ta đã lập nên chiến công vang dội “Điện Biên Phủ trên không”.\nẢnh: Máy bay chiến lược B-52 của Mỹ bị lực lượng Không quân và Tên lửa Việt Nam bắn rơi tại Hà Nội, tháng 12 năm 1972." },
+            { caption: "11 giờ 30 phút ngày 30 tháng 4 năm 1975, xe tăng thuộc Lữ đoàn 203, Quân đoàn 2 tiến chiếm Dinh Độc Lập, bắt sống toàn bộ nội các chính phủ Dương Văn Minh, kết thúc thắng lợi cuộc kháng chiến chống Mỹ, cứu nước của dân tộc ta." },
+            { caption: "Đại hội đại biểu toàn quốc lần thứ XIV của Đảng Cộng sản Việt Nam tổ chức từ ngày 19 tháng 01 năm 2026 đến ngày 23 tháng 01 năm 2026 tại Hà Nội, với chủ đề: Dưới lá cờ vẻ vang của Đảng, chung sức, đồng lòng thực hiện thắng lợi các mục tiêu phát triển đất nước đến năm 2030; tự cường, tự tin tiến mạnh trong kỷ nguyên vươn mình của dân tộc, vì hòa bình, độc lập, dân chủ, giàu mạnh, phồn vinh, văn minh, hạnh phúc, vững bước đi lên chủ nghĩa xã hội. Đồng chí Tô Lâm được bầu làm Tổng Bí thư Đảng." },
+            { caption: "Đồng chí Tô Lâm, Tổng Bí thư Ban Chấp hành Trung ương Đảng, Chủ tịch nước Cộng hòa xã hội chủ nghĩa Việt Nam tặng bức tượng Chủ tịch Hồ Chí Minh đến Đảng bộ, Chính quyền và Nhân dân Thành phố tại Lễ kỷ niệm 50 năm Ngày Thành phố Sài Gòn - Gia Định vinh dự mang tên Chủ tịch Hồ Chí Minh (02/7/1976 - 02/7/2026)." },
+            { caption: "Ngày 07 tháng 11 năm 2026, Đồng chí Trần Thanh Mẫn, Ủy viên Bộ Chính trị, Chủ tịch Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam dự Ngày hội Đại đoàn kết toàn dân tộc và Ngày Văn hóa Việt Nam tại Khu dân cư Ấp 15, xã Bình Lợi, Thành phố Hồ Chí Minh." },
+            { caption: "Ngày 24 tháng 8 năm 2026, Quốc hội Khóa XVI thông qua Luật Phát triển đô thị với 465/474 đại biểu có mặt tán thành, góp phần tạo cơ chế phát triển cho các đô thị đặc biệt như Thành phố Hồ Chí Minh, thành phố lớn và khu kinh tế đặc biệt trên nguyên tắc đẩy mạnh phân cấp, phân quyền.\nẢnh: Đoàn đại biểu Quốc hội Thành phố Hồ Chí Minh cảm ơn Quốc hội đã biểu quyết thông qua dự thảo Luật Phát triển đô thị." },
+            { caption: "Ngày 02 tháng 9 năm 2025, tại vùng biển Cam Ranh (tỉnh Khánh Hòa), Quân chủng Hải quân chủ trì tổ chức Diễu binh các lực lượng vũ trang trên biển Chào mừng Kỷ niệm 80 năm Cách mạng Tháng Tám thành công (19/8/1945 - 19/8/1945) và Quốc khánh nước Cộng hòa xã hội chủ nghĩa Việt Nam (2/9/1945 - 2/9/2025) với sự tham gia của Hải quân nhân dân Việt Nam, Cảnh sát biển Việt Nam, Bộ đội Biên phòng, Hải đội Dân quân thường trực cùng nhiều phương tiện, khí tài hiện đại." },
+            { caption: "Ngày 26 tháng 11 năm 2026, tại Thành phố Hồ Chí Minh, Bộ Tư lệnh Cảnh vệ phối hợp cùng Công an Thành phố, Bộ Tư lệnh Thành phố và các đơn vị liên quan tổ chức diễn tập thực binh phương án tác chiến bảo đảm an ninh, an toàn đối tượng cảnh vệ hoạt động trên địa bàn năm 2026." },
+            { caption: "Ngày 21 tháng 11 năm 2026, tại Hà Nội, sau buổi hội đàm chính thức, Đồng chí Tô Lâm, Tổng Bí thư Ban Chấp hành Trung ương Đảng, Chủ tịch nước Cộng hòa xã hội chủ nghĩa Việt Nam và ông Ilham Aliyev, Tổng thống Cộng hòa Azerbaijan chứng kiến Lễ trao các văn kiện hợp tác giữa hai nước." },
+            { caption: "Đồng chí Lê Minh Hưng, Ủy viên Bộ Chính trị, Thủ tướng Chính phủ nước Cộng hòa xã hội chủ nghĩa Việt Nam và bà Takaichi Sanae, Thủ tướng Nhật Bản đồng chủ trì Hội nghị Cấp cao Mekong - Nhật Bản lần thứ 13 tại Philippines, ngày 17 tháng 11 năm 2026." },
+            { caption: "Ngày 11 tháng 9 năm 2026, Ủy ban nhân dân Thành phố Hồ Chí Minh tổ chức sự kiện Đối thoại Hữu nghị Thành phố Hồ Chí Minh lần thứ 3 với chủ đề “Đối ngoại địa phương: Động lực cho đổi mới sáng tạo và tăng trưởng bền vững”. Sự kiện chào đón hơn 35 đoàn lãnh đạo tham dự đến từ các địa phương quốc tế có quan hệ hợp tác hữu nghị với Thành phố Hồ Chí Minh." },
+            { caption: "Đồng chí Nguyễn Chí Dũng, Ủy viên Trung ương Đảng, Phó Thủ tướng Chính phủ nước Cộng hòa xã hội chủ nghĩa Việt Nam cùng các đại biểu thực hiện nghi thức khánh thành Nhà máy Coherent Nhơn Trạch (Đồng Nai) của Tập đoàn Coherent (Hoa Kỳ) với tổng vốn đầu tư 127 triệu USD tại Khu Công nghiệp Nhơn Trạch 1, tỉnh Đồng Nai, ngày 28 tháng 7 năm 2025." },
+            { caption: "Các kỹ sư tại Tập đoàn Công nghệ - Viễn thông Quân đội (Viettel) nghiên cứu và sản xuất thành công thiết bị mạng lõi 5G." },
+            { caption: "Công nhân thao tác trên dây chuyền sản xuất ống nhựa HDPE hiện đại tại Nhà máy CNS Thạnh Phát, Khu Công nghiệp Hiệp Phước, xã Hiệp Phước." },
+            { caption: "Dây chuyền lắp ráp ứng dụng công nghệ hiện đại tại Nhà máy sản xuất Ô tô điện VinFast, Khu kinh tế Vũng Áng, tỉnh Hà Tĩnh." },
+            { caption: "Tổ hợp sản xuất và gia công Cơ khí Thaco Chu Lai, Thành phố Đà Nẵng là mô hình trung tâm cơ khí đa dụng đầu tiên tại khu vực miền Trung có diện tích 19 ha, với công suất 300.000 sản phẩm/năm." },
+            { caption: "Khu Công nghiệp VSIP Nghệ An là dự án khu công nghiệp, đô thị và dịch vụ tích hợp đầu tiên tại khu vực Bắc Trung Bộ." },
+            { caption: "Công nhân thao tác trên dây chuyền sản xuất sợi hiện đại tại Công ty Trách nhiệm hữu hạn Dệt Nhuộm Jasan Việt Nam, tỉnh Hưng Yên." },
+            { caption: "Công nhân Công ty Trách nhiệm hữu hạn Minh Hàng, xã Nghĩa Trung, tỉnh Đồng Nai sơ chế, cấp đông Sầu riêng xuất khẩu." },
+            { caption: "Gạo ST25 của Việt Nam giành giải Nhất cuộc thi “Gạo ngon nhất thế giới” năm 2025 tại Hội nghị thượng đỉnh Lúa gạo thế giới năm 2025 do The Rice Trader (TRT) tổ chức từ ngày 07 đến ngày 09 tháng 11 năm 2025 tại Thủ đô Phnom Penh, Campuchia.\nẢnh: Ông Đỗ Hà Nam, Chủ tịch Hiệp hội Lương thực Việt Nam (VFA) và Anh hùng Lao động Hồ Quang Cua - Tác giả của giống lúa ST25 nâng Kỷ niệm chương giải Nhất cuộc thi." },
+            { caption: "Trang trại Bò sữa Vinamilk Tây Ninh là trang trại được Vinamilk thực hiện cách mạng số 4.0 toàn diện từ quy trình đầu vào đến đầu ra theo công nghệ Mỹ, Nhật, châu Âu trong toàn bộ mô hình chăn nuôi và quản lý, với mong muốn đưa ngành chăn nuôi Bò sữa trở thành ngành nông nghiệp công nghệ cao của Việt Nam nói riêng và của khu vực châu Á nói chung.\nẢnh: Sấy cỏ tại trang trại Bò sữa của Vinamilk Tây Ninh với mô hình chăn nuôi xanh theo chuẩn GlobalGAP." },
+            { caption: "Tuần lễ kết nối cung cầu sản phẩm nông, thủy sản, đặc sản vùng miền tại Thành phố Hồ Chí Minh với chủ đề “Kết nối cung cầu - Nâng tầm sản phẩm - Phát triển bền vững”, quy tụ hơn 260 gian hàng đến từ 11 tỉnh, thành phố, diễn ra từ ngày 13 đến 18 tháng 11 năm 2026." },
+            { caption: "Các doanh nghiệp Việt Nam giới thiệu sản phẩm đến các đối tác quốc tế tại Sự kiện Kết nối chuỗi cung ứng hàng hóa quốc tế 2026 (Viet Nam International Sourcing Expo 2026) do Bộ Công thương phối hợp Ủy ban nhân dân Thành phố Hồ Chí Minh tổ chức, từ ngày 03 đến ngày 05 tháng 9 năm 2026." },
+            { caption: "Cảng Cửa Lò là cụm cảng biển tổng hợp và container quan trọng tại tỉnh Nghệ An, đóng vai trò đầu mối giao thương và logistics cho khu vực Bắc Trung Bộ và hành lang kinh tế Đông – Tây." },
+            { caption: "Cảng quốc tế Long An, tỉnh Tây Ninh nằm tại cửa ngõ của vùng kinh tế trọng điểm phía Nam, tiềm năng phát triển logistics nhờ vị trí chiến lược kết nối vùng Đồng bằng sông Cửu Long với Thành phố Hồ Chí Minh và quốc tế." },
+            { caption: "Ngày 28 tháng 8 năm 2026, tại ga Đồng Hới, Tập đoàn Đường sắt quốc gia Việt Nam phối hợp cùng Ủy ban nhân dân tỉnh Quảng Trị và Ủy ban nhân dân thành phố Huế tổ chức Lễ khai trương đoàn tàu du lịch “Cố đô Huế - Phong Nha: Hành trình di sản thế giới”." },
+            { caption: "Ngày 19 tháng 12 năm 2025, Tổng Công ty Cảng hàng không Việt Nam (ACV) tổ chức lễ khai trương chuyến bay đầu tiên tại Dự án Cảng hàng không quốc tế Long Thành (xã Long Thành, tỉnh Đồng Nai) chào mừng Đại hội đại biểu toàn quốc lần thứ XIV của Đảng.\nẢnh: Máy bay Boeing 787 mang số hiệu VN1 của Vietnam Airlines hạ cánh thành công xuống sân bay Long Thành." },
+            { caption: "Đông đảo người dân và du khách thưởng thức chương trình chiếu sáng nghệ thuật và đồ họa 3D mapping chào mừng Ngày Văn hóa Việt Nam, tại Trụ sở Hội đồng nhân dân - Ủy ban nhân dân Thành phố Hồ Chí Minh, ngày 22 tháng 11 năm 2026." },
+            { caption: "Lễ hội Nhiếp ảnh quốc tế Thành phố Hồ Chí Minh lần thứ 3 - năm 2026 là một trong những sự kiện văn hóa, nghệ thuật và sáng tạo tiêu biểu của Thành phố, nằm trong chuỗi hoạt động hưởng ứng Ngày Văn hóa Việt Nam, thu hút hơn 100 nghệ sĩ nhiếp ảnh quốc tế tham dự." },
+            { caption: "Chương trình nghệ thuật đặc biệt chào mừng Ngày Văn hóa Việt Nam với chủ đề “Muôn sắc Việt Nam: Văn hóa soi đường - Non sông hòa nhịp” thu hút gần 50.000 khán giả tham dự tại Sân vận động Quốc gia Mỹ Đình, ngày 24 tháng 11 năm 2026." },
+            { caption: "Ngày 03 tháng 10 năm 2026, Quỹ “Vì tuổi trẻ vùng cao và hải đảo”, Câu lạc bộ “Vì Hoàng Sa – Trường Sa thân yêu” tổ chức họp mặt đầu năm học 2026-2027, trao học bổng 2 dự án “Ươm mầm tương lai” và “Hỗ trợ sinh viên”.\nẢnh: Đồng chí Trương Mỹ Hoa, Nguyên Phó Chủ tịch nước Cộng hòa xã hội chủ nghĩa Việt Nam trao quà đến các em học sinh thuộc dự án Ươm mầm tương lai." },
+            { caption: "Đội tuyển Quốc gia Việt Nam dự thi Olympic Trí tuệ nhân tạo quốc tế (IOAI) năm 2025 tại Bắc Kinh, Trung Quốc xuất sắc giành được thành tích gồm: 3 Huy chương Vàng, 1 Huy chương Bạc, 3 Huy chương Đồng, 1 Giải Khuyến khích và hạng tư đồng đội." },
+            { caption: "Ngày 25 tháng 12 năm 2025, Bệnh viện đa khoa Đức Giang và Tổng Công ty Bưu điện Việt Nam (Vietnam Post) khai trương, triển khai mô hình thí điểm ứng dụng thiết bị bay không người lái (UAV) trong vận chuyển mẫu bệnh phẩm, thuốc và vật tư y tế." },
+            { caption: "Cụm Y tế Tân Kiên, tọa lạc tại xã Tân Nhựt, là mô hình “Campus y tế” đầu tiên tại Việt Nam được xây dựng theo tiêu chuẩn của các quốc gia có nền y tế phát triển, đáp ứng nhu cầu khám chữa bệnh chất lượng cao cho người dân trong và ngoài Thành phố Hồ Chí Minh." },
+            { caption: "Đại tướng Nguyễn Trọng Nghĩa, Ủy viên Bộ Chính trị, Bí thư Trung ương Đảng, Chủ nhiệm Tổng cục Chính trị Quân đội nhân dân Việt Nam; Thủ trưởng Bộ Tư lệnh Quân khu 7 và lãnh đạo tỉnh Tây Ninh tặng quà các hộ dân tại Lễ khánh thành bàn giao nhà điểm dân cư biên giới, ngày 06 tháng 12 năm 2025." },
+            { caption: "Ngày 11 tháng 01 năm 2026, đoàn lãnh đạo Thành phố Hồ Chí Minh do Đồng chí Nguyễn Phước Lộc, Phó Bí thư Thành ủy, Chủ tịch Ủy ban Mặt trận Tổ quốc Việt Nam Thành phố Hồ Chí Minh làm Trưởng đoàn đến thăm hỏi, hỗ trợ người dân và trao 10 tỷ đồng để tỉnh Lâm Đồng tiếp tục khắc phục thiệt hại do mưa lũ gây ra." },
+            { caption: "Cao tốc Vũng Áng - Bùng có chiều dài 55,3km với tổng mức đầu tư hơn 12.500 tỷ đồng kết nối tỉnh Hà Tĩnh và tỉnh Quảng Trị, giúp rút ngắn thời gian di chuyển và thúc đẩy giao thương khu vực Bắc Trung Bộ." },
+            { caption: "Tuyến Cao tốc Thành phố Hồ Chí Minh - Trung Lương - Mỹ Thuận có chiều dài hơn 96km đi qua Thành phố Hồ Chí Minh, tỉnh Tây Ninh và tỉnh Đồng Tháp, góp phần hình thành mạng lưới giao thông đồng bộ, hiện đại, thúc đẩy kinh tế - văn hóa - xã hội phát triển." },
+            { caption: "Cầu Nhơn Trạch thuộc dự án thành phần 1A của Dự án Vành đai 3 Thành phố Hồ Chí Minh, có chiều dài khoảng 2,5km kết nối Thành phố Hồ Chí Minh và thành phố Đồng Nai, góp phần giảm tải giao thông cho cao tốc Thành phố Hồ Chí Minh - Long Thành - Dầu Giây." },
+            { caption: "Cầu Rạch Miễu 2 dài 1,97km (trong đó cầu chính dây văng dài 0,51km), bắc ngang sông Tiền, nối liền tỉnh Đồng Tháp và Vĩnh Long, thông xe vào ngày 19 tháng 8 năm 2025 nhân Kỷ niệm 80 năm Quốc khánh nước Cộng hòa xã hội chủ nghĩa Việt Nam (2/9/1945 – 2/9/2025). Đây là công trình giao thông quan trọng trong khu vực Đồng bằng sông Cửu Long do Bộ Xây dựng làm chủ đầu tư, kỹ sư, công nhân Việt Nam thiết kế, thi công." },
+            { caption: "Đồng chí Trần Lưu Quang, Ủy viên Bộ Chính trị, Bí thư Thành ủy Thành phố Hồ Chí Minh cùng các đại biểu thực hiện nghi thức khởi công động thổ Dự án Khu liên hợp Thể dục Thể thao Quốc gia Rạch Chiếc chào mừng Đại hội đại biểu toàn quốc lần thứ XIV của Đảng, ngày 15 tháng 01 năm 2026." },
+            { caption: "Đại hội Thể thao toàn quốc lần thứ X - năm 2026 diễn ra từ ngày 14 tháng 11 đến ngày 12 tháng 12 năm 2026, quy tụ hơn 12.000 cán bộ, huấn luyện viên, vận động viên thuộc 36 đoàn thể thao, tranh tài ở 48 môn với 973 nội dung thi đấu.\nẢnh: Lễ khai mạc Đại hội Thể thao toàn quốc lần thứ X - năm 2026 với chủ đề “Khát vọng Vinh quang”, tại Công viên Bờ sông Sài Gòn, ngày 21 tháng 11 năm 2026." }
+        ];
+
+        const artworks = CONCISE_EXHIBITS.map((item, idx) => {
+            const num = String(idx + 1).padStart(2, '0');
+            const clean = normalizeCaption(item.caption);
+            return {
+                id: idx + 1,
+                number: num,
+                caption: clean,
+                searchPlain: plainTextForSearch(clean),
+                placardHTML: formatSmartPlacardHTML(clean),
+                gridHTML: formatSmartHTML(clean),
+                imageUrl: `images/${num}.jpg`
+            };
+        });
+
+        let activeIndex = 0;
+        let currentView = 'stage';
+        let gridFilter = 'all';
+
+        // Giữ sống đối tượng Image đã decode (LRU tối đa 16 ảnh) để GPU không phải giải mã lại khi lướt qua lại
+        const warmImageLRU = new Map();
+        function retainDecodedImage(url) {
+            if (warmImageLRU.has(url)) {
+                const entry = warmImageLRU.get(url);
+                warmImageLRU.delete(url);
+                warmImageLRU.set(url, entry);
+                return entry.ready;
+            }
+            const img = new Image();
+            img.decoding = "async";
+            img.src = url;
+            const ready = img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+            warmImageLRU.set(url, { img, ready });
+            if (warmImageLRU.size > 16) {
+                const oldestKey = warmImageLRU.keys().next().value;
+                warmImageLRU.delete(oldestKey);
+            }
+            return ready;
+        }
+        function preloadNeighbors(centerIdx) {
+            [0, 1, -1, 2, -2, 3].forEach(offset => {
+                const realIdx = (centerIdx + offset + artworks.length) % artworks.length;
+                retainDecodedImage(artworks[realIdx].imageUrl);
+            });
+        }
+
+        function getPartMetadata(idx) {
+            if (idx < partsConfig.splitIndex) {
+                return { partNum: 1, label: "PHẦN I", title: partsConfig.part1Title, subtitle: partsConfig.part1Subtitle };
+            }
+            return { partNum: 2, label: "PHẦN II", title: partsConfig.part2Title, subtitle: partsConfig.part2Subtitle };
+        }
+
+        function syncPartsNavigationUI() {
+            const pMeta = getPartMetadata(activeIndex);
+            const btn1 = document.getElementById("nav-part-1");
+            const btn2 = document.getElementById("nav-part-2");
+
+            if (pMeta.partNum === 1) {
+                btn1.className = "flex-1 md:flex-initial flex items-center justify-center gap-1.5 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-extrabold bg-heritageRed text-pureWhite shadow-xs transition typo-keep";
+                btn2.className = "flex-1 md:flex-initial flex items-center justify-center gap-1.5 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold text-mutedInk hover:text-charcoalInk transition typo-keep";
+            } else {
+                btn2.className = "flex-1 md:flex-initial flex items-center justify-center gap-1.5 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-extrabold bg-antiqueGold text-pureWhite shadow-xs transition typo-keep";
+                btn1.className = "flex-1 md:flex-initial flex items-center justify-center gap-1.5 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold text-mutedInk hover:text-charcoalInk transition typo-keep";
+            }
+        }
+
+        function jumpToPart(partNumber) {
+            const targetIdx = partNumber === 1 ? 0 : Math.min(59, partsConfig.splitIndex);
+            if (currentView === "grid") setGridFilter(partNumber);
+            else if (currentView === "cinema") { renderCinemaFrame(targetIdx); if (isCinemaRunning) restartCinemaTimers(); }
+            else selectArtwork(targetIdx, true);
+        }
+
+        let stripThumbsCache = [];
+        let lastHighlightedIdx = -1;
+        let selectReqToken = 0;
+        let activeBuffer = "a";
+
+        function swapStageImageDoubleBuffer(art, reqToken) {
+            const imgA = document.getElementById("stage-hero-image-a");
+            const imgB = document.getElementById("stage-hero-image-b");
+            const frontImg = activeBuffer === "a" ? imgA : imgB;
+            const backImg = activeBuffer === "a" ? imgB : imgA;
+
+            // Ảnh đang hiển thị trùng URL thì giữ nguyên
+            if (frontImg.dataset.url === art.imageUrl) return;
+
+            retainDecodedImage(art.imageUrl).then(() => {
+                if (reqToken !== selectReqToken) return;
+                backImg.src = art.imageUrl;
+                backImg.dataset.url = art.imageUrl;
+                backImg.alt = `Tác phẩm #${art.number}`;
+
+                requestAnimationFrame(() => {
+                    if (reqToken !== selectReqToken) return;
+                    backImg.classList.remove("opacity-0", "pointer-events-none");
+                    backImg.classList.add("opacity-100");
+                    frontImg.classList.remove("opacity-100");
+                    frontImg.classList.add("opacity-0", "pointer-events-none");
+                    activeBuffer = activeBuffer === "a" ? "b" : "a";
+                });
+            });
+        }
+
+        function selectArtwork(index, scrollStrip = true) {
+            activeIndex = (index + artworks.length) % artworks.length;
+            const art = artworks[activeIndex];
+            const pMeta = getPartMetadata(activeIndex);
+            const reqToken = ++selectReqToken;
+
+            syncPartsNavigationUI();
+            swapStageImageDoubleBuffer(art, reqToken);
+            preloadNeighbors(activeIndex);
+
+            const stageTag = document.getElementById("stage-part-tag");
+            stageTag.textContent = pMeta.label;
+            stageTag.className = pMeta.partNum === 1
+                ? "px-3.5 py-1 rounded-full bg-heritageRed text-pureWhite text-xs sm:text-sm font-extrabold tracking-wider uppercase shrink-0 typo-keep"
+                : "px-3.5 py-1 rounded-full bg-antiqueGold text-pureWhite text-xs sm:text-sm font-extrabold tracking-wider uppercase shrink-0 typo-keep";
+            document.getElementById("stage-part-desc").innerHTML = formatSmartTitleHTML(pMeta.title);
+            document.getElementById("filmstrip-slider").value = activeIndex;
+
+            const placard = document.getElementById("museum-placard-card");
+            placard.classList.remove("animate-placard");
+            void placard.offsetWidth;
+            placard.classList.add("animate-placard");
+
+            const partBadge = document.getElementById("placard-part-badge");
+            partBadge.textContent = pMeta.label;
+            partBadge.className = pMeta.partNum === 1
+                ? "px-3.5 py-1.5 rounded-md bg-heritageRed text-pureWhite font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-2xs typo-keep"
+                : "px-3.5 py-1.5 rounded-md bg-antiqueGold text-pureWhite font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-2xs typo-keep";
+
+            document.getElementById("placard-number").textContent = art.number;
+            document.getElementById("placard-caption").innerHTML = art.placardHTML;
+
+            if (lastHighlightedIdx >= 0 && stripThumbsCache[lastHighlightedIdx]) {
+                const prevEl = stripThumbsCache[lastHighlightedIdx];
+                prevEl.classList.remove("ring-2", "ring-heritageRed", "scale-105", "opacity-100");
+                prevEl.classList.add("opacity-60");
+            }
+            const curEl = stripThumbsCache[activeIndex];
+            if (curEl) {
+                curEl.classList.add("ring-2", "ring-heritageRed", "scale-105", "opacity-100");
+                curEl.classList.remove("opacity-60");
+                if (scrollStrip) {
+                    const track = document.getElementById("filmstrip-track");
+                    const targetLeft = curEl.offsetLeft - (track.clientWidth / 2) + (curEl.offsetWidth / 2);
+                    track.scrollTo({ left: Math.max(0, targetLeft), behavior: "auto" });
+                }
+            }
+            lastHighlightedIdx = activeIndex;
+        }
+
+        function stepArtwork(delta) { selectArtwork(activeIndex + delta, true); }
+
+        function renderFilmstrip() {
+            const track = document.getElementById("filmstrip-track");
+            let html = "";
+            artworks.forEach((art, idx) => {
+                if (idx === 0) html += `<span class="shrink-0 px-2 py-0.5 rounded bg-heritageRed/15 text-heritageRed font-mono text-[11px] font-extrabold">I</span>`;
+                if (idx === partsConfig.splitIndex) {
+                    html += `<div class="shrink-0 flex items-center gap-1.5 px-1.5"><span class="w-[3px] h-8 bg-antiqueGold rounded-full shadow-2xs"></span><span class="px-2 py-0.5 rounded bg-antiqueGold/20 text-antiqueGold font-mono text-[11px] font-extrabold">II</span></div>`;
+                }
+                html += `<button onclick="selectArtwork(${idx}, true)" class="strip-thumb group relative shrink-0 w-14 h-10 rounded-lg overflow-hidden border border-hairline bg-galleryCream opacity-60 hover:opacity-100"><img src="${art.imageUrl}" alt="Tác phẩm #${art.number}" loading="lazy" decoding="async" fetchpriority="low" class="w-full h-full object-cover"><span class="absolute bottom-0.5 right-0.5 px-1 rounded bg-pureWhite/95 font-mono text-[9px] font-bold text-charcoalInk group-hover:text-heritageRed">${art.number}</span></button>`;
+            });
+            track.innerHTML = html;
+            stripThumbsCache = Array.from(track.querySelectorAll(".strip-thumb"));
+        }
+
+        document.getElementById("filmstrip-slider").addEventListener("input", function() { selectArtwork(Number(this.value), true); });
+        document.getElementById("filmstrip-track").addEventListener("wheel", function(e) {
+            if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); this.scrollLeft += e.deltaY * 1.5; }
+        }, { passive: false });
+
+        (function initParallaxTilt() {
+            const zone = document.getElementById("parallax-stage-zone");
+            const frame = document.getElementById("glass-artwork-frame");
+            const glare = document.getElementById("glass-glare");
+            let rafPending = false;
+            let lastEvt = null;
+            zone.addEventListener("mouseenter", () => { frame.classList.remove("is-resetting"); });
+            zone.addEventListener("mousemove", (e) => {
+                lastEvt = e;
+                if (rafPending) return;
+                rafPending = true;
+                requestAnimationFrame(() => {
+                    rafPending = false;
+                    if (!lastEvt) return;
+                    const rect = frame.getBoundingClientRect();
+                    const x = lastEvt.clientX - rect.left, y = lastEvt.clientY - rect.top;
+                    const cx = rect.width / 2, cy = rect.height / 2;
+                    frame.style.transform = `perspective(1500px) rotateX(${(((y - cy) / cy) * -4.2).toFixed(2)}deg) rotateY(${(((x - cx) / cx) * 4.2).toFixed(2)}deg)`;
+                    glare.style.setProperty("--glare-x", `${(x / rect.width) * 100}%`);
+                    glare.style.setProperty("--glare-y", `${(y / rect.height) * 100}%`);
+                });
+            });
+            zone.addEventListener("mouseleave", () => {
+                lastEvt = null;
+                frame.classList.add("is-resetting");
+                frame.style.transform = "perspective(1500px) rotateX(0deg) rotateY(0deg)";
+            });
+        })();
+
+        function dockMusicPlayerForView(mode) {
+            const pill = document.getElementById("floating-music-pill");
+            const dock = document.getElementById("stage-player-dock");
+            if (!pill) return;
+            if (mode === "stage" && dock) {
+                pill.className = "w-full flex justify-end z-40 select-none";
+                dock.appendChild(pill);
+            } else {
+                pill.className = "fixed bottom-4 right-4 z-50 select-none";
+                document.body.appendChild(pill);
+            }
+        }
+
+        function switchView(mode) {
+            currentView = mode;
+            dockMusicPlayerForView(mode);
+            ["stage", "grid", "cinema"].forEach(v => {
+                const sec = document.getElementById("view-" + v);
+                const btn = document.getElementById("view-btn-" + v);
+                const mBtn = document.getElementById("m-view-btn-" + v);
+                if (v === mode) {
+                    sec.classList.remove("hidden");
+                    if (btn) { btn.classList.add("bg-pureWhite", "text-charcoalInk", "shadow-xs", "font-extrabold"); btn.classList.remove("text-mutedInk", "font-bold"); }
+                    if (mBtn) { mBtn.classList.add("bg-pureWhite", "text-charcoalInk", "shadow-2xs", "font-extrabold"); mBtn.classList.remove("text-mutedInk", "font-bold"); }
+                } else {
+                    sec.classList.add("hidden");
+                    if (btn) { btn.classList.remove("bg-pureWhite", "text-charcoalInk", "shadow-xs", "font-extrabold"); btn.classList.add("text-mutedInk", "font-bold"); }
+                    if (mBtn) { mBtn.classList.remove("bg-pureWhite", "text-charcoalInk", "shadow-2xs", "font-extrabold"); mBtn.classList.add("text-mutedInk", "font-bold"); }
+                }
+            });
+            if (mode === "grid") renderMuseumGrid();
+            if (mode === "cinema") startCinemaMode(activeIndex); else stopCinemaMode();
+        }
+
+        function setGridFilter(val) {
+            gridFilter = val;
+            ["all", 1, 2].forEach(k => {
+                const btn = document.getElementById("grid-filter-" + k);
+                if (btn) btn.className = k === val
+                    ? "px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg bg-heritageRed text-pureWhite text-xs sm:text-sm font-bold transition typo-keep"
+                    : "px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-bold text-mutedInk hover:text-charcoalInk transition typo-keep";
+            });
+            renderMuseumGrid();
+        }
+
+        function renderMuseumGrid() {
+            const container = document.getElementById("museum-cards-container");
+            const query = (document.getElementById("grid-search-input").value || "").trim().toLowerCase();
+
+            const items = artworks.filter((a, idx) => {
+                const pNum = idx < partsConfig.splitIndex ? 1 : 2;
+                if (gridFilter !== "all" && pNum !== gridFilter) return false;
+                if (!query) return true;
+                return a.number.includes(query) || a.searchPlain.includes(query);
+            });
+            if (!items.length) {
+                container.innerHTML = `<div class="col-span-full placard-warm-surface rounded-3xl border border-hairline p-10 text-center text-sm text-mutedInk">Không tìm thấy tác phẩm phù hợp.</div>`;
+                return;
+            }
+            container.innerHTML = items.map(art => {
+                const realIdx = art.id - 1;
+                const pMeta = getPartMetadata(realIdx);
+                const pill = pMeta.partNum === 1 ? "bg-heritageRed text-pureWhite" : "bg-antiqueGold text-pureWhite";
+                return `<article onclick="switchView('stage');selectArtwork(${realIdx},true);" class="group placard-warm-surface rounded-md border border-antiqueGold/50 overflow-hidden shadow-2xs hover:shadow-placard-lift hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between"><div><div class="relative aspect-[16/10] bg-softSlate overflow-hidden border-b border-hairline"><img src="${art.imageUrl}" alt="Tác phẩm #${art.number}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"><div class="absolute top-2.5 left-2.5 flex items-center gap-1.5"><span class="px-2.5 py-0.5 rounded-md ${pill} font-mono text-xs font-extrabold typo-keep">${pMeta.label}</span><span class="px-2 py-0.5 rounded-md bg-pureWhite border border-hairline font-mono text-xs font-bold text-charcoalInk typo-keep">#${art.number}</span></div></div><div class="p-4 space-y-1.5"><div class="text-xs font-extrabold uppercase tracking-wider text-heritageRed typo-keep">Nội dung chú thích</div><p class="grid-caption text-charcoalInk line-clamp-4 min-h-[5.2rem]">${art.gridHTML}</p></div></div><div class="px-4 pb-3.5 pt-1 flex items-center justify-between text-xs font-extrabold text-mutedInk group-hover:text-heritageRed transition"><span>Xem trên Sân Khấu</span><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div></article>`;
+            }).join("");
+        }
+
+        let cinemaSlideTimer = null, cinemaBarTimer = null, isCinemaRunning = false;
+        function renderCinemaFrame(idx) {
+            activeIndex = (idx + artworks.length) % artworks.length;
+            const art = artworks[activeIndex];
+            const pMeta = getPartMetadata(activeIndex);
+            syncPartsNavigationUI();
+            preloadNeighbors(activeIndex);
+            const img = document.getElementById("cinema-hero-img");
+            img.classList.remove("cinema-pan-zoom");
+            img.src = art.imageUrl;
+            requestAnimationFrame(() => img.classList.add("cinema-pan-zoom"));
+            const partPill = document.getElementById("cinema-part-pill");
+            partPill.textContent = pMeta.label;
+            partPill.className = pMeta.partNum === 1 ? "px-3.5 py-1 rounded-md bg-heritageRed text-pureWhite font-mono text-xs sm:text-sm font-extrabold typo-keep" : "px-3.5 py-1 rounded-md bg-antiqueGold text-pureWhite font-mono text-xs sm:text-sm font-extrabold typo-keep";
+            document.getElementById("cinema-num-pill").textContent = `${art.number} / 60`;
+            document.getElementById("cinema-caption-text").innerHTML = art.placardHTML;
+        }
+        function startCinemaMode(idx) { renderCinemaFrame(idx); isCinemaRunning = true; document.getElementById("cinema-play-text").textContent = "Đang trình chiếu"; restartCinemaTimers(); }
+        function restartCinemaTimers() {
+            clearInterval(cinemaSlideTimer); clearInterval(cinemaBarTimer);
+            let elapsed = 0; const bar = document.getElementById("cinema-progress-bar"); bar.style.width = "0%";
+            cinemaBarTimer = setInterval(() => { elapsed += 100; bar.style.width = Math.min(100, (elapsed / 7000) * 100) + "%"; }, 100);
+            cinemaSlideTimer = setInterval(() => { renderCinemaFrame(activeIndex + 1); elapsed = 0; bar.style.width = "0%"; }, 7000);
+        }
+        function stopCinemaMode() { isCinemaRunning = false; clearInterval(cinemaSlideTimer); clearInterval(cinemaBarTimer); const txt = document.getElementById("cinema-play-text"); if (txt) txt.textContent = "Tạm dừng"; }
+        function toggleCinemaPause() { if (isCinemaRunning) stopCinemaMode(); else { isCinemaRunning = true; document.getElementById("cinema-play-text").textContent = "Đang trình chiếu"; restartCinemaTimers(); } }
+        function stepCinema(delta) { renderCinemaFrame(activeIndex + delta); if (isCinemaRunning) restartCinemaTimers(); }
+
+        let lbScale = 1;
+        function openLightboxModal() {
+            const art = artworks[activeIndex], pMeta = getPartMetadata(activeIndex); lbScale = 1;
+            document.getElementById("lb-part-badge").textContent = pMeta.label;
+            document.getElementById("lb-num-badge").textContent = `#${art.number} / 60`;
+            const img = document.getElementById("lb-image"); img.src = art.imageUrl; img.style.transform = "scale(1)";
+            document.getElementById("lb-zoom-label").textContent = "100%";
+            document.getElementById("lightbox-modal").classList.remove("hidden");
+        }
+        function closeLightboxModal() { document.getElementById("lightbox-modal").classList.add("hidden"); }
+        function zoomLightbox(delta) {
+            lbScale = Math.max(0.75, Math.min(2.75, lbScale + delta));
+            document.getElementById("lb-image").style.transform = `scale(${lbScale})`;
+            document.getElementById("lb-zoom-label").textContent = `${Math.round(lbScale * 100)}%`;
+        }
+
+        const PLAYLIST = [
+            { title: "Học Bác Từ Những Điều Giản Dị", author: "Sáng tác: Lê Anh Tú", src: "nhac1.mp3" },
+            { title: "Lời Bác Trong Tim Ta", author: "Sáng tác: Lê Anh Tú", src: "nhac2.mp3" }
+        ];
+        let currentSongIdx = 0;
+        const bgMusic = document.getElementById("bg-music");
+        let audioEnabled = false, userMutedAudio = false, audioLoadFailed = false, firstInteractionBound = false;
+
+        function togglePlayerCollapse(collapse) {
+            const exp = document.getElementById("music-pill-expanded");
+            const col = document.getElementById("music-pill-collapsed");
+            if (collapse) {
+                exp.classList.add("hidden");
+                col.classList.remove("hidden");
+            } else {
+                col.classList.add("hidden");
+                exp.classList.remove("hidden");
+            }
+        }
+
+        function updatePillUI() {
+            const song = PLAYLIST[currentSongIdx] || PLAYLIST[0];
+            document.getElementById("pill-song-title").textContent = song.title;
+            document.getElementById("pill-song-author").textContent = audioLoadFailed ? `Thiếu file ${song.src}` : song.author;
+
+            [0, 1].forEach(i => {
+                const btn = document.getElementById("pill-song-btn-" + i);
+                if (!btn) return;
+                btn.className = i === currentSongIdx
+                    ? "px-3 py-0.5 rounded-full bg-heritageRed text-pureWhite text-xs font-extrabold shadow-2xs transition"
+                    : "px-3 py-0.5 rounded-full bg-pureWhite hover:bg-softSlate text-heritageRed border border-[#E89B1E]/60 text-xs font-extrabold transition";
+            });
+
+            const playing = audioEnabled && bgMusic && !bgMusic.paused && !bgMusic.muted;
+            const playSvg = document.getElementById("pill-play-icon-play");
+            const pauseSvg = document.getElementById("pill-play-icon-pause");
+            if (playSvg && pauseSvg) {
+                playSvg.classList.toggle("hidden", playing);
+                pauseSvg.classList.toggle("hidden", !playing);
+            }
+            const disc = document.getElementById("player-disc");
+            const colDisc = document.getElementById("collapsed-disc-icon");
+            if (disc) disc.classList.toggle("disc-spinning", playing);
+            if (colDisc) colDisc.classList.toggle("disc-spinning", playing);
+        }
+
+        async function selectSong(idx) {
+            currentSongIdx = Number(idx) || 0;
+            const song = PLAYLIST[currentSongIdx];
+            if (!bgMusic || !song) return;
+            audioLoadFailed = false;
+            userMutedAudio = false;
+            bgMusic.src = song.src;
+            bgMusic.load();
+            updatePillUI();
+            await startAutoPlayOnLoad(true);
+        }
+
+        function bindUnlockOnFirstInteraction() {
+            if (firstInteractionBound) return;
+            firstInteractionBound = true;
+            const cleanup = () => {
+                document.removeEventListener("pointerdown", unlockHandler, true);
+                document.removeEventListener("keydown", unlockHandler, true);
+            };
+            const unlockHandler = async () => {
+                if (audioEnabled || userMutedAudio || audioLoadFailed || !bgMusic) { cleanup(); return; }
+                bgMusic.muted = false;
+                bgMusic.volume = 0.7;
+                try {
+                    await bgMusic.play();
+                    audioEnabled = true;
+                    updatePillUI();
+                    cleanup();
+                } catch (_) {}
+            };
+            document.addEventListener("pointerdown", unlockHandler, true);
+            document.addEventListener("keydown", unlockHandler, true);
+        }
+
+        if (bgMusic) {
+            bgMusic.volume = 0.7;
+            bgMusic.addEventListener("error", () => { audioLoadFailed = true; audioEnabled = false; updatePillUI(); });
+            bgMusic.addEventListener("canplay", () => { audioLoadFailed = false; updatePillUI(); });
+            bgMusic.addEventListener("play", updatePillUI);
+            bgMusic.addEventListener("pause", updatePillUI);
+        }
+
+        async function startAutoPlayOnLoad(notify = false) {
+            if (!bgMusic || userMutedAudio) return false;
+            const song = PLAYLIST[currentSongIdx];
+            if (audioLoadFailed || (bgMusic.error && bgMusic.error.code)) {
+                audioLoadFailed = true;
+                updatePillUI();
+                if (notify) showToast(`Không tìm thấy file ${song.src} cùng thư mục.`);
+                return false;
+            }
+            bgMusic.volume = 0.7;
+            bgMusic.muted = false;
+            try {
+                await bgMusic.play();
+                audioEnabled = true;
+                updatePillUI();
+                if (notify) showToast(`Đang phát: ${song.title}`);
+                return true;
+            } catch (_) {
+                audioEnabled = false;
+                updatePillUI();
+                bindUnlockOnFirstInteraction();
+                return false;
+            }
+        }
+
+        async function toggleAmbientAudio() {
+            if (!bgMusic) return;
+            if (!audioEnabled || bgMusic.paused || bgMusic.muted) {
+                userMutedAudio = false;
+                bgMusic.muted = false;
+                bgMusic.volume = 0.7;
+                try {
+                    await bgMusic.play();
+                    audioEnabled = true;
+                    updatePillUI();
+                } catch (_) {
+                    showToast(`Không phát được ${PLAYLIST[currentSongIdx].src}. Kiểm tra file MP3 cùng thư mục.`);
+                }
+            } else {
+                bgMusic.pause();
+                audioEnabled = false;
+                userMutedAudio = true;
+                updatePillUI();
+            }
+        }
+
+        bindUnlockOnFirstInteraction();
+
+        document.addEventListener('keydown', (e) => {
+            if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+            if (!document.getElementById('lightbox-modal').classList.contains('hidden')) {
+                if (e.key === 'Escape') closeLightboxModal();
+                return;
+            }
+            if (currentView === 'stage') {
+                if (e.key === 'ArrowRight') stepArtwork(1);
+                if (e.key === 'ArrowLeft') stepArtwork(-1);
+            } else if (currentView === 'cinema') {
+                if (e.key === 'ArrowRight') stepCinema(1);
+                if (e.key === 'ArrowLeft') stepCinema(-1);
+            }
+        });
+
+        let toastTimer;
+        function showToast(message) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-text').textContent = message;
+            box.classList.remove('opacity-0', 'translate-y-3');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { box.classList.add('opacity-0', 'translate-y-3'); }, 3800);
+        }
+
+        window.onload = async function() {
+            renderFilmstrip();
+            selectArtwork(0, false);
+            updatePillUI();
+            lucide.createIcons();
+            await startAutoPlayOnLoad(false);
+        };
+    </script>
+</body>
+</html>
