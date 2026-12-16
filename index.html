@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trung tâm Cung ứng Dịch vụ Thư viện Phú Lâm</title>
-    <link rel="icon" type="image/jpeg" href="logowed.jpg">
-    <link rel="apple-touch-icon" href="logowed.jpg">
+    <link rel="icon" type="image/webp" href="logowed.webp">
+    <link rel="apple-touch-icon" href="logowed.webp">
+    <link rel="preload" as="image" href="images/01.webp">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,7 +74,7 @@
             background-color: #F6E1BE;
             background-image:
                 linear-gradient(180deg, rgba(255, 250, 240, 0.25), rgba(184, 130, 40, 0.15)),
-                url('bg-stage.jpg');
+                url('bg-stage.webp');
             background-size: cover;
             background-position: center center;
             background-repeat: no-repeat;
@@ -87,7 +88,7 @@
             background-color: #FFFBF2;
             background-image:
                 linear-gradient(180deg, rgba(255, 253, 249, 0.35) 0%, rgba(255, 253, 249, 0.65) 18%, rgba(255, 253, 249, 0.68) 82%, rgba(255, 253, 249, 0.35) 100%),
-                url('bg-placard.jpg');
+                url('bg-placard.webp');
             background-size: 100% 100%, cover;
             background-position: center center;
             background-repeat: no-repeat;
@@ -230,7 +231,7 @@
         <div class="min-h-[76px] md:h-24 py-2.5 md:py-0 px-3 sm:px-6 flex flex-wrap md:flex-nowrap items-center justify-between gap-2.5 sm:gap-3">
             <div class="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1 md:flex-initial">
                 <div class="w-11 h-11 sm:w-16 sm:h-16 lg:w-[70px] lg:h-[70px] aspect-square rounded-full overflow-hidden border-[2.5px] border-antiqueGold shadow-sm shrink-0 bg-pureWhite">
-                    <img src="images/thumbs/logo.webp" onerror="this.onerror=null;this.src='logowed.jpg'" alt="Trung tâm Cung ứng Dịch vụ Văn hóa - Thể thao - Thư viện Phú Lâm" class="w-full h-full object-cover">
+                    <img src="logowed.webp" onerror="this.onerror=null;this.src='logowed.jpg'" alt="Trung tâm Cung ứng Dịch vụ Văn hóa - Thể thao - Thư viện Phú Lâm" class="w-full h-full object-cover">
                 </div>
                 <div class="flex items-center gap-2 min-w-0">
                     <h1 id="header-brand-title" class="typo-title font-display font-extrabold text-[15px] sm:text-[19px] lg:text-[22px] xl:text-[24px] leading-snug tracking-tight text-charcoalInk md:truncate">
@@ -302,7 +303,7 @@
 
                 <div id="glass-artwork-frame" onclick="openLightboxModal()" class="relative max-h-full max-w-[calc(100%-6.5rem)] sm:max-w-[calc(100%-10.5rem)] bg-pureWhite p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl border-2 border-antiqueGold/70 shadow-stage-frame cursor-zoom-in flex items-center justify-center">
                     <div class="relative rounded-xl sm:rounded-2xl overflow-hidden border border-hairline bg-galleryCream min-w-[220px] min-h-[150px] sm:min-w-[320px] sm:min-h-[220px] flex items-center justify-center">
-                        <img id="stage-hero-image" src="images/web/01.webp" alt="" decoding="async" fetchpriority="high" class="max-h-[34vh] sm:max-h-[38vh] lg:max-h-[65vh] w-auto max-w-full object-contain block opacity-100">
+                        <img id="stage-hero-image" src="images/01.webp" alt="" decoding="async" fetchpriority="high" class="max-h-[34vh] sm:max-h-[38vh] lg:max-h-[65vh] w-auto max-w-full object-contain block opacity-100">
                         <div id="stage-missing-badge" class="hidden px-5 py-8 text-center text-xs sm:text-sm font-bold text-mutedInk">
                             Không tìm thấy ảnh tư liệu #<span id="stage-missing-num">01</span>
                         </div>
@@ -446,7 +447,7 @@
         <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 lg:overflow-hidden">
             <div class="lg:col-span-7 architectural-dots p-4 sm:p-10 flex items-center justify-center overflow-hidden border-b lg:border-b-0 lg:border-r-2 border-antiqueGold/60">
                 <div class="bg-pureWhite p-3 sm:p-4 rounded-3xl border-2 border-antiqueGold/70 shadow-stage-frame max-h-full max-w-full overflow-hidden">
-                    <img id="cinema-hero-img" src="images/web/01.webp" alt="" decoding="async" class="max-h-[38vh] sm:max-h-[42vh] lg:max-h-[68vh] w-auto max-w-full object-contain rounded-2xl cinema-pan-zoom">
+                    <img id="cinema-hero-img" src="images/01.webp" alt="" decoding="async" class="max-h-[38vh] sm:max-h-[42vh] lg:max-h-[68vh] w-auto max-w-full object-contain rounded-2xl cinema-pan-zoom">
                 </div>
             </div>
 
@@ -904,12 +905,11 @@
             "56": "images/56.JPG",
             "58": "images/58.JPG"
         };
-        const MISSING_ART_NUMS = new Set(["25"]);
+        const MISSING_ART_NUMS = new Set();
 
         const artworks = CONCISE_EXHIBITS.map((item, idx) => {
             const num = String(idx + 1).padStart(2, '0');
             const clean = normalizeCaption(item.caption);
-            const hasLocal = !MISSING_ART_NUMS.has(num);
             return {
                 id: idx + 1,
                 number: num,
@@ -917,9 +917,9 @@
                 searchPlain: plainTextForSearch(clean),
                 placardHTML: formatSmartPlacardHTML(clean),
                 gridHTML: formatSmartHTML(clean),
-                imageUrl: hasLocal ? `images/web/${num}.webp` : `images/${num}.jpg`,
-                thumbUrl: hasLocal ? `images/thumbs/${num}.webp` : `images/${num}.jpg`,
-                originalUrl: ORIGINAL_FILE_MAP[num] || `images/${num}.jpg`
+                imageUrl: `images/${num}.webp`,
+                thumbUrl: `images/${num}.webp`,
+                originalUrl: `images/${num}.webp`
             };
         });
 
@@ -927,7 +927,7 @@
         let currentView = 'stage';
         let gridFilter = 'all';
 
-        const IMAGE_EXTS = ["jpg", "JPG", "png", "PNG", "jpeg", "JPEG", "jfif", "webp"];
+        const IMAGE_EXTS = ["webp", "jpg", "JPG", "png", "PNG", "jpeg", "JPEG", "jfif"];
         const resolvedUrlCache = new Map();
         const inFlightMap = new Map();
         const decodedImgCache = new Map();
@@ -978,12 +978,9 @@
             }
             if (inFlightMap.has(art.id)) return inFlightMap.get(art.id);
 
-            const candidates = [];
-            if (!MISSING_ART_NUMS.has(art.number)) {
-                candidates.push(`images/web/${art.number}.webp`);
-            }
-            if (art.originalUrl && !candidates.includes(art.originalUrl)) {
-                candidates.push(art.originalUrl);
+            const candidates = [`images/${art.number}.webp`];
+            if (ORIGINAL_FILE_MAP[art.number] && !candidates.includes(ORIGINAL_FILE_MAP[art.number])) {
+                candidates.push(ORIGINAL_FILE_MAP[art.number]);
             }
             IMAGE_EXTS.forEach(ext => {
                 const c = `images/${art.number}.${ext}`;
@@ -1012,6 +1009,10 @@
 
         function handleThumbFallback(imgEl, artIdx) {
             const art = artworks[artIdx];
+            if (MISSING_ART_NUMS.has(art.number)) {
+                imgEl.style.visibility = "hidden";
+                return;
+            }
             const step = Number(imgEl.dataset.extStep || 0);
             const fallbackList = [art.originalUrl, ...IMAGE_EXTS.map(ext => `images/${art.number}.${ext}`)];
             if (step < fallbackList.length) {
@@ -1035,19 +1036,26 @@
         }
 
         let idlePrefetchId = null;
+        let idlePrefetchSubTimers = [];
         function schedulePreloadNeighbors(centerIdx) {
             clearTimeout(idlePrefetchId);
+            idlePrefetchSubTimers.forEach(t => clearTimeout(t));
+            idlePrefetchSubTimers = [];
             idlePrefetchId = setTimeout(() => {
-                const offsets = [1, -1, 2, 3, -2];
-                offsets.forEach((offset, stepIdx) => {
+                const plan = [
+                    { offset: 1, delay: 0 },
+                    { offset: -1, delay: 140 },
+                    { offset: 2, delay: 320 }
+                ];
+                plan.forEach(({ offset, delay }) => {
                     const realIdx = (centerIdx + offset + artworks.length) % artworks.length;
-                    if (stepIdx < 2) {
+                    if (delay === 0) {
                         loadArtworkImage(artworks[realIdx]);
                     } else {
-                        setTimeout(() => loadArtworkImage(artworks[realIdx]), (stepIdx - 1) * 70);
+                        idlePrefetchSubTimers.push(setTimeout(() => loadArtworkImage(artworks[realIdx]), delay));
                     }
                 });
-            }, 40);
+            }, 60);
         }
 
         function getPartMetadata(idx) {
@@ -1320,9 +1328,13 @@
 
         let lbScale = 1;
         let lbOpenToken = 0;
+        let lbArtIdx = 0;
+        let lbOriginalRequested = false;
         function openLightboxModal() {
             const art = artworks[activeIndex], pMeta = getPartMetadata(activeIndex);
             const token = ++lbOpenToken;
+            lbArtIdx = activeIndex;
+            lbOriginalRequested = false;
             lbScale = 1;
             document.getElementById("lb-part-badge").textContent = pMeta.label;
             document.getElementById("lb-num-badge").textContent = `#${art.number} / 60`;
@@ -1335,20 +1347,26 @@
             loadArtworkImage(art).then((validUrl) => {
                 if (token !== lbOpenToken || document.getElementById("lightbox-modal").classList.contains("hidden")) return;
                 if (validUrl && img.getAttribute("src") !== validUrl) img.src = validUrl;
-                if (!MISSING_ART_NUMS.has(art.number) && art.originalUrl && art.originalUrl !== validUrl) {
+            });
+        }
+        function closeLightboxModal() { document.getElementById("lightbox-modal").classList.add("hidden"); }
+        function zoomLightbox(delta) {
+            lbScale = Math.max(0.75, Math.min(2.75, lbScale + delta));
+            const img = document.getElementById("lb-image");
+            img.style.transform = `scale(${lbScale})`;
+            document.getElementById("lb-zoom-label").textContent = `${Math.round(lbScale * 100)}%`;
+            if (lbScale > 1 && !lbOriginalRequested) {
+                lbOriginalRequested = true;
+                const art = artworks[lbArtIdx];
+                const token = lbOpenToken;
+                if (art && !MISSING_ART_NUMS.has(art.number) && art.originalUrl && img.getAttribute("src") !== art.originalUrl) {
                     preloadAndDecodeUrl(art.originalUrl).then((ok) => {
                         if (ok && token === lbOpenToken && !document.getElementById("lightbox-modal").classList.contains("hidden")) {
                             img.src = art.originalUrl;
                         }
                     });
                 }
-            });
-        }
-        function closeLightboxModal() { document.getElementById("lightbox-modal").classList.add("hidden"); }
-        function zoomLightbox(delta) {
-            lbScale = Math.max(0.75, Math.min(2.75, lbScale + delta));
-            document.getElementById("lb-image").style.transform = `scale(${lbScale})`;
-            document.getElementById("lb-zoom-label").textContent = `${Math.round(lbScale * 100)}%`;
+            }
         }
 
         const PLAYLIST = [
