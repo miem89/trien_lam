@@ -107,17 +107,15 @@
         ::-webkit-scrollbar-thumb:hover { background: #C81E1E; }
 
         .tilt-perspective { perspective: 1500px; }
-        /* Bỏ transition transform khi rê chuột để không xung đột với rAF */
         .tilt-card { transform-style: preserve-3d; will-change: transform; }
         .tilt-card.is-resetting { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
         .tilt-glare { background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 68%); pointer-events: none; }
 
-        /* Double-buffer crossfade GPU mượt tuyệt đối */
-        .stage-img-layer {
+        #stage-hero-image {
             will-change: opacity;
             backface-visibility: hidden;
             transform: translateZ(0);
-            transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 150ms ease-out;
         }
 
         @keyframes placardFade { 0% { opacity: 0.72; transform: translate3d(0, 3px, 0); } 100% { opacity: 1; transform: translate3d(0, 0, 0); } }
@@ -370,10 +368,11 @@
                 </button>
 
                 <div id="glass-artwork-frame" onclick="openLightboxModal()" class="tilt-card relative max-h-full max-w-[calc(100%-6.5rem)] sm:max-w-[calc(100%-10.5rem)] bg-pureWhite p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl border-2 border-antiqueGold/70 shadow-stage-frame cursor-zoom-in group flex items-center justify-center">
-                    <div class="relative rounded-xl sm:rounded-2xl overflow-hidden border border-hairline bg-galleryCream flex items-center justify-center">
-                        <!-- Hai lớp ảnh (double-buffer) để hoán đổi không nháy trắng, không khựng khung hình -->
-                        <img id="stage-hero-image-a" src="" alt="Tác phẩm triển lãm" decoding="async" fetchpriority="high" class="stage-img-layer max-h-[34vh] sm:max-h-[38vh] lg:max-h-[65vh] w-auto max-w-full object-contain block opacity-100">
-                        <img id="stage-hero-image-b" src="" alt="" decoding="async" class="stage-img-layer absolute inset-0 m-auto max-h-[34vh] sm:max-h-[38vh] lg:max-h-[65vh] w-auto max-w-full object-contain block opacity-0 pointer-events-none">
+                    <div class="relative rounded-xl sm:rounded-2xl overflow-hidden border border-hairline bg-galleryCream min-w-[220px] min-h-[150px] sm:min-w-[320px] sm:min-h-[220px] flex items-center justify-center">
+                        <img id="stage-hero-image" src="images/01.jpg" alt="" decoding="async" fetchpriority="high" class="max-h-[34vh] sm:max-h-[38vh] lg:max-h-[65vh] w-auto max-w-full object-contain block opacity-100">
+                        <div id="stage-missing-badge" class="hidden px-5 py-8 text-center text-xs sm:text-sm font-bold text-mutedInk">
+                            Không tìm thấy ảnh tư liệu #<span id="stage-missing-num">01</span>
+                        </div>
                         <div id="glass-glare" class="tilt-glare absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     </div>
                 </div>
@@ -515,7 +514,7 @@
         <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 lg:overflow-hidden">
             <div class="lg:col-span-7 architectural-dots p-4 sm:p-10 flex items-center justify-center overflow-hidden border-b lg:border-b-0 lg:border-r-2 border-antiqueGold/60">
                 <div class="bg-pureWhite p-3 sm:p-4 rounded-3xl border-2 border-antiqueGold/70 shadow-stage-frame max-h-full max-w-full overflow-hidden">
-                    <img id="cinema-hero-img" src="" alt="Trình chiếu" class="max-h-[38vh] sm:max-h-[42vh] lg:max-h-[68vh] w-auto max-w-full object-contain rounded-2xl cinema-pan-zoom">
+                    <img id="cinema-hero-img" src="images/01.jpg" alt="" class="max-h-[38vh] sm:max-h-[42vh] lg:max-h-[68vh] w-auto max-w-full object-contain rounded-2xl cinema-pan-zoom">
                 </div>
             </div>
 
@@ -563,7 +562,7 @@
             </div>
         </div>
         <div class="flex-1 architectural-dots overflow-auto flex items-center justify-center p-6">
-            <img id="lb-image" src="" alt="Soi chi tiết" class="max-h-[82vh] w-auto object-contain rounded-2xl shadow-stage-frame transition-transform duration-200 origin-center">
+            <img id="lb-image" src="" alt="" class="max-h-[82vh] w-auto object-contain rounded-2xl shadow-stage-frame transition-transform duration-200 origin-center">
         </div>
     </div>
 
@@ -1101,30 +1100,81 @@
         let currentView = 'stage';
         let gridFilter = 'all';
 
-        // Giữ sống đối tượng Image đã decode (LRU tối đa 16 ảnh) để GPU không phải giải mã lại khi lướt qua lại
+        // Tự động dò đuôi mở rộng nếu file trong images/ là .JPG, .png, .jpeg hoặc .webp thay vì .jpg
+        const IMAGE_EXTS = ["jpg", "JPG", "png", "PNG", "jpeg", "JPEG", "webp"];
+        const resolvedUrlCache = new Map();
         const warmImageLRU = new Map();
-        function retainDecodedImage(url) {
-            if (warmImageLRU.has(url)) {
-                const entry = warmImageLRU.get(url);
-                warmImageLRU.delete(url);
-                warmImageLRU.set(url, entry);
-                return entry.ready;
+
+        function loadArtworkImage(art) {
+            if (resolvedUrlCache.has(art.id)) {
+                const cached = resolvedUrlCache.get(art.id);
+                if (!cached) return Promise.resolve(null);
+                art.imageUrl = cached;
+                if (warmImageLRU.has(cached)) {
+                    const entry = warmImageLRU.get(cached);
+                    warmImageLRU.delete(cached);
+                    warmImageLRU.set(cached, entry);
+                    return entry.ready;
+                }
             }
-            const img = new Image();
-            img.decoding = "async";
-            img.src = url;
-            const ready = img.decode ? img.decode().catch(() => {}) : Promise.resolve();
-            warmImageLRU.set(url, { img, ready });
-            if (warmImageLRU.size > 16) {
-                const oldestKey = warmImageLRU.keys().next().value;
-                warmImageLRU.delete(oldestKey);
-            }
-            return ready;
+
+            const tryLoad = (extIdx) => new Promise((resolve) => {
+                if (extIdx >= IMAGE_EXTS.length) {
+                    resolvedUrlCache.set(art.id, null);
+                    resolve(null);
+                    return;
+                }
+                const candidateUrl = `images/${art.number}.${IMAGE_EXTS[extIdx]}`;
+                const img = new Image();
+                img.decoding = "async";
+                img.onload = () => {
+                    resolvedUrlCache.set(art.id, candidateUrl);
+                    art.imageUrl = candidateUrl;
+                    const done = () => {
+                        warmImageLRU.set(candidateUrl, { img, ready: Promise.resolve(img) });
+                        if (warmImageLRU.size > 16) {
+                            const oldestKey = warmImageLRU.keys().next().value;
+                            warmImageLRU.delete(oldestKey);
+                        }
+                        resolve(img);
+                    };
+                    if (img.decode) img.decode().then(done).catch(done);
+                    else done();
+                };
+                img.onerror = () => {
+                    tryLoad(extIdx + 1).then(resolve);
+                };
+                img.src = candidateUrl;
+            });
+
+            return tryLoad(0);
         }
+
+        function handleThumbFallback(imgEl, artIdx) {
+            const art = artworks[artIdx];
+            const step = Number(imgEl.dataset.extStep || 0) + 1;
+            if (step < IMAGE_EXTS.length) {
+                imgEl.dataset.extStep = String(step);
+                const nextUrl = `images/${art.number}.${IMAGE_EXTS[step]}`;
+                imgEl.src = nextUrl;
+            } else {
+                imgEl.style.visibility = "hidden";
+            }
+        }
+
+        function handleThumbLoaded(imgEl, artIdx) {
+            const art = artworks[artIdx];
+            const loadedSrc = imgEl.getAttribute("src");
+            if (loadedSrc) {
+                art.imageUrl = loadedSrc;
+                resolvedUrlCache.set(art.id, loadedSrc);
+            }
+        }
+
         function preloadNeighbors(centerIdx) {
             [0, 1, -1, 2, -2, 3].forEach(offset => {
                 const realIdx = (centerIdx + offset + artworks.length) % artworks.length;
-                retainDecodedImage(artworks[realIdx].imageUrl);
+                loadArtworkImage(artworks[realIdx]);
             });
         }
 
@@ -1159,33 +1209,6 @@
         let stripThumbsCache = [];
         let lastHighlightedIdx = -1;
         let selectReqToken = 0;
-        let activeBuffer = "a";
-
-        function swapStageImageDoubleBuffer(art, reqToken) {
-            const imgA = document.getElementById("stage-hero-image-a");
-            const imgB = document.getElementById("stage-hero-image-b");
-            const frontImg = activeBuffer === "a" ? imgA : imgB;
-            const backImg = activeBuffer === "a" ? imgB : imgA;
-
-            // Ảnh đang hiển thị trùng URL thì giữ nguyên
-            if (frontImg.dataset.url === art.imageUrl) return;
-
-            retainDecodedImage(art.imageUrl).then(() => {
-                if (reqToken !== selectReqToken) return;
-                backImg.src = art.imageUrl;
-                backImg.dataset.url = art.imageUrl;
-                backImg.alt = `Tác phẩm #${art.number}`;
-
-                requestAnimationFrame(() => {
-                    if (reqToken !== selectReqToken) return;
-                    backImg.classList.remove("opacity-0", "pointer-events-none");
-                    backImg.classList.add("opacity-100");
-                    frontImg.classList.remove("opacity-100");
-                    frontImg.classList.add("opacity-0", "pointer-events-none");
-                    activeBuffer = activeBuffer === "a" ? "b" : "a";
-                });
-            });
-        }
 
         function selectArtwork(index, scrollStrip = true) {
             activeIndex = (index + artworks.length) % artworks.length;
@@ -1194,7 +1217,25 @@
             const reqToken = ++selectReqToken;
 
             syncPartsNavigationUI();
-            swapStageImageDoubleBuffer(art, reqToken);
+
+            const heroImg = document.getElementById("stage-hero-image");
+            const missingBadge = document.getElementById("stage-missing-badge");
+            const missingNum = document.getElementById("stage-missing-num");
+
+            loadArtworkImage(art).then((decodedImg) => {
+                if (reqToken !== selectReqToken) return;
+                if (decodedImg) {
+                    missingBadge.classList.add("hidden");
+                    heroImg.classList.remove("hidden");
+                    heroImg.src = art.imageUrl;
+                    heroImg.style.opacity = "1";
+                } else {
+                    heroImg.classList.add("hidden");
+                    missingNum.textContent = art.number;
+                    missingBadge.classList.remove("hidden");
+                }
+            });
+
             preloadNeighbors(activeIndex);
 
             const stageTag = document.getElementById("stage-part-tag");
@@ -1247,7 +1288,7 @@
                 if (idx === partsConfig.splitIndex) {
                     html += `<div class="shrink-0 flex items-center gap-1.5 px-1.5"><span class="w-[3px] h-8 bg-antiqueGold rounded-full shadow-2xs"></span><span class="px-2 py-0.5 rounded bg-antiqueGold/20 text-antiqueGold font-mono text-[11px] font-extrabold">II</span></div>`;
                 }
-                html += `<button onclick="selectArtwork(${idx}, true)" class="strip-thumb group relative shrink-0 w-14 h-10 rounded-lg overflow-hidden border border-hairline bg-galleryCream opacity-60 hover:opacity-100"><img src="${art.imageUrl}" alt="Tác phẩm #${art.number}" loading="lazy" decoding="async" fetchpriority="low" class="w-full h-full object-cover"><span class="absolute bottom-0.5 right-0.5 px-1 rounded bg-pureWhite/95 font-mono text-[9px] font-bold text-charcoalInk group-hover:text-heritageRed">${art.number}</span></button>`;
+                html += `<button onclick="selectArtwork(${idx}, true)" class="strip-thumb group relative shrink-0 w-14 h-10 rounded-lg overflow-hidden border border-hairline bg-galleryCream opacity-60 hover:opacity-100"><img src="${art.imageUrl}" alt="" onload="handleThumbLoaded(this, ${idx})" onerror="handleThumbFallback(this, ${idx})" loading="lazy" decoding="async" fetchpriority="low" class="w-full h-full object-cover"><span class="absolute bottom-0.5 right-0.5 px-1 rounded bg-pureWhite/95 font-mono text-[9px] font-bold text-charcoalInk group-hover:text-heritageRed">${art.number}</span></button>`;
             });
             track.innerHTML = html;
             stripThumbsCache = Array.from(track.querySelectorAll(".strip-thumb"));
@@ -1350,7 +1391,7 @@
                 const realIdx = art.id - 1;
                 const pMeta = getPartMetadata(realIdx);
                 const pill = pMeta.partNum === 1 ? "bg-heritageRed text-pureWhite" : "bg-antiqueGold text-pureWhite";
-                return `<article onclick="switchView('stage');selectArtwork(${realIdx},true);" class="group placard-warm-surface rounded-md border border-antiqueGold/50 overflow-hidden shadow-2xs hover:shadow-placard-lift hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between"><div><div class="relative aspect-[16/10] bg-softSlate overflow-hidden border-b border-hairline"><img src="${art.imageUrl}" alt="Tác phẩm #${art.number}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"><div class="absolute top-2.5 left-2.5 flex items-center gap-1.5"><span class="px-2.5 py-0.5 rounded-md ${pill} font-mono text-xs font-extrabold typo-keep">${pMeta.label}</span><span class="px-2 py-0.5 rounded-md bg-pureWhite border border-hairline font-mono text-xs font-bold text-charcoalInk typo-keep">#${art.number}</span></div></div><div class="p-4 space-y-1.5"><div class="text-xs font-extrabold uppercase tracking-wider text-heritageRed typo-keep">Nội dung chú thích</div><p class="grid-caption text-charcoalInk line-clamp-4 min-h-[5.2rem]">${art.gridHTML}</p></div></div><div class="px-4 pb-3.5 pt-1 flex items-center justify-between text-xs font-extrabold text-mutedInk group-hover:text-heritageRed transition"><span>Xem trên Sân Khấu</span><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div></article>`;
+                return `<article onclick="switchView('stage');selectArtwork(${realIdx},true);" class="group placard-warm-surface rounded-md border border-antiqueGold/50 overflow-hidden shadow-2xs hover:shadow-placard-lift hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between"><div><div class="relative aspect-[16/10] bg-softSlate overflow-hidden border-b border-hairline"><img src="${art.imageUrl}" alt="" onload="handleThumbLoaded(this, ${realIdx})" onerror="handleThumbFallback(this, ${realIdx})" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"><div class="absolute top-2.5 left-2.5 flex items-center gap-1.5"><span class="px-2.5 py-0.5 rounded-md ${pill} font-mono text-xs font-extrabold typo-keep">${pMeta.label}</span><span class="px-2 py-0.5 rounded-md bg-pureWhite border border-hairline font-mono text-xs font-bold text-charcoalInk typo-keep">#${art.number}</span></div></div><div class="p-4 space-y-1.5"><div class="text-xs font-extrabold uppercase tracking-wider text-heritageRed typo-keep">Nội dung chú thích</div><p class="grid-caption text-charcoalInk line-clamp-4 min-h-[5.2rem]">${art.gridHTML}</p></div></div><div class="px-4 pb-3.5 pt-1 flex items-center justify-between text-xs font-extrabold text-mutedInk group-hover:text-heritageRed transition"><span>Xem trên Sân Khấu</span><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div></article>`;
             }).join("");
         }
 
@@ -1360,11 +1401,13 @@
             const art = artworks[activeIndex];
             const pMeta = getPartMetadata(activeIndex);
             syncPartsNavigationUI();
+            loadArtworkImage(art).then(() => {
+                const img = document.getElementById("cinema-hero-img");
+                img.classList.remove("cinema-pan-zoom");
+                img.src = art.imageUrl;
+                requestAnimationFrame(() => img.classList.add("cinema-pan-zoom"));
+            });
             preloadNeighbors(activeIndex);
-            const img = document.getElementById("cinema-hero-img");
-            img.classList.remove("cinema-pan-zoom");
-            img.src = art.imageUrl;
-            requestAnimationFrame(() => img.classList.add("cinema-pan-zoom"));
             const partPill = document.getElementById("cinema-part-pill");
             partPill.textContent = pMeta.label;
             partPill.className = pMeta.partNum === 1 ? "px-3.5 py-1 rounded-md bg-heritageRed text-pureWhite font-mono text-xs sm:text-sm font-extrabold typo-keep" : "px-3.5 py-1 rounded-md bg-antiqueGold text-pureWhite font-mono text-xs sm:text-sm font-extrabold typo-keep";
@@ -1387,7 +1430,9 @@
             const art = artworks[activeIndex], pMeta = getPartMetadata(activeIndex); lbScale = 1;
             document.getElementById("lb-part-badge").textContent = pMeta.label;
             document.getElementById("lb-num-badge").textContent = `#${art.number} / 60`;
-            const img = document.getElementById("lb-image"); img.src = art.imageUrl; img.style.transform = "scale(1)";
+            const img = document.getElementById("lb-image");
+            loadArtworkImage(art).then(() => { img.src = art.imageUrl; });
+            img.style.transform = "scale(1)";
             document.getElementById("lb-zoom-label").textContent = "100%";
             document.getElementById("lightbox-modal").classList.remove("hidden");
         }
